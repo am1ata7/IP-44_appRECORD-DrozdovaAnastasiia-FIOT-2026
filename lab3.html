@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторна робота №3 | ІП-44</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab3.css"></head><body><header class="report-header">
+        <div class="header-text">
+            <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h1>
+            <h2>З дисципліни «Веб-орієнтовані технології. Frontend розробка»</h2>
+            <p><strong>Виконавиця:</strong> студентка групи ІП-44 Дроздова Анастасія</p>
+        </div>
+        <img src="images/student.jpg" alt="Фото студентки Дроздової Анастасії"
+             class="student-photo" width="100" height="125">
+    </header>
+    <nav class="labs-navigation">
+        <a href="index.html#lab1">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html" aria-current="page">Лабораторна №3</a>
+        <a href="index.html#lab4">Лабораторна №4</a>
+        <a href="index.html#lab5">Лабораторна №5</a>
+        <a href="index.html#lab6">Лабораторна №6</a>
+        <a href="index.html#lab7">Лабораторна №7</a>
+        <a href="index.html#lab8">Лабораторна №8</a>
+        <a href="index.html#lab9">Лабораторна №9</a>
+    </nav>
+<div class="report-layout lab3-report" id="lab3"><aside><h3>Лабораторна робота №3</h3><nav class="side-navigation" aria-label="Розділи лабораторної №3"><a href="#intro">Тема, мета, посилання</a><a href="#task1">Власний сайт</a><a href="#task2">Таблиці та float</a><a href="#task3">Flexbox — варіант 3</a><a href="#responsive">Адаптивна верстка</a><a href="#conclusions">Висновки</a></nav></aside><main>
+<section id="intro"><p class="eyebrow">01 / ТЕМА ТА МЕТА</p><h2>Верстка HTML-документа</h2><p><strong>Тема:</strong> блокова верстка, верстка засобами CSS та Flexbox, адаптивна верстка, медіазапити та метатег viewport.</p><p><strong>Мета:</strong> набути практичних навичок створення табличних, плаваючих та гнучких макетів; порівняти фіксовану й гумову верстку; реалізувати адаптивні інтерфейси для різних пристроїв.</p><div class="notice"><strong>Розподіл варіантів:</strong> у завданні №2 таблиці — варіант 3, плаваючі блоки — варіант 4 (3 + 1). У завданні №3 Flexbox — варіант 3.</div><h3>Посилання</h3><ul><li><a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026">Репозиторій власного сайту</a></li><li><a href="https://github.com/am1ata7/IP-44_appRECORD-DrozdovaAnastasiia-FIOT-2026">Репозиторій HTML-звіту</a></li><li><a href="examples/lab3/site/index.html">Власний сайт — локальна сторінка</a></li><li><a href="lab3.html">HTML-звіт — локальна сторінка</a></li></ul><ul><li><a href="https://github.com/am1ata7/IP-44_INDEPENDENT-DrozdovaAnastasiia-FIOT-2026">Репозиторій самостійних робіт</a></li></ul><p>Локальні приклади збережено разом зі звітом у examples/lab3. Оновлення лабораторної №3 ще не опубліковано; посилання на її живі сторінки потрібно додати після публікації. Коміти не створювалися.</p></section>
+<section id="task1"><p class="eyebrow">02 / ЗАВДАННЯ №1</p><h2>Власний сайт Sillage</h2><p>Доопрацьовано парфумерну енциклопедію з попередніх лабораторних. Семантичні області: <code>header</code> з логотипом і навігацією, <code>main</code> із картками та розділами, <code>footer</code> з довідковою інформацією.</p><p>Тип макета — <strong>комбінований адаптивний</strong>: ширина основного контейнера гнучка та обмежена максимальним значенням. Grid розташовує картки, Flexbox — меню, категорії та пошукову форму. На телефоні навігація перетворюється на бургер-меню. Бургер-меню працює засобами HTML та CSS: checkbox зберігає стан, label перемикає його, а селектор :checked показує навігацію. Поле пошуку є елементом макета; кнопка неактивна, фільтрацію не реалізовано. JavaScript не використовується.</p><a class="button" href="examples/lab3/site/index.html">Відкрити Sillage ↗</a><figure><a href="images/lab3/site-desktop.png"><img loading="lazy" src="images/lab3/site-desktop.png" alt="Sillage: десктопна версія, 1440 × 1000"></a><figcaption>Sillage: десктопна версія, 1440 × 1000</figcaption></figure><details><summary>index.html</summary><pre><code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Sillage — a fragrance encyclopedia and community for perfume lovers.&quot;&gt;
+    &lt;title&gt;Sillage | The Fragrance Encyclopedia&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header class=&quot;site-header&quot; id=&quot;home&quot;&gt;
+        &lt;div class=&quot;header-top&quot;&gt;
+            &lt;p class=&quot;tagline&quot;&gt;THE FRAGRANCE ENCYCLOPEDIA&lt;/p&gt;
+            &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;SILLAGE&lt;/a&gt;
+            &lt;div class=&quot;header-icons&quot;&gt;
+                &lt;a href=&quot;#search&quot; aria-label=&quot;Search&quot;&gt;⌕&lt;/a&gt;
+                &lt;a href=&quot;#community&quot; aria-label=&quot;Community&quot;&gt;♙&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;input class=&quot;menu-state&quot; type=&quot;checkbox&quot; id=&quot;menu-state&quot; aria-label=&quot;Open navigation&quot;&gt;
+        &lt;label class=&quot;menu-toggle&quot; for=&quot;menu-state&quot;&gt;☰ &lt;span&gt;Menu&lt;/span&gt;&lt;/label&gt;
+        &lt;nav id=&quot;main-navigation&quot; class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href=&quot;#home&quot;&gt;HOME&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#perfumes&quot;&gt;PERFUMES&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#brands&quot;&gt;BRANDS&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#notes&quot;&gt;NOTES&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#community&quot;&gt;COMMUNITY&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#scent-finder&quot;&gt;SCENT FINDER&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+
+        &lt;!-- Hero section --&gt;
+        &lt;section class=&quot;hero&quot;&gt;
+            &lt;div class=&quot;hero-content&quot;&gt;
+                &lt;h1&gt;Discover the World&lt;br&gt;of Fragrance&lt;/h1&gt;
+
+                &lt;p&gt;
+                    Explore perfumes, discover fragrance notes and share
+                    your impressions with a community of scent lovers.
+                &lt;/p&gt;
+
+                &lt;div class=&quot;search-form&quot; id=&quot;search&quot; role=&quot;search&quot;&gt;
+                    &lt;label for=&quot;perfume-search&quot;&gt;Search fragrances&lt;/label&gt;
+                    &lt;div class=&quot;search-box&quot;&gt;
+                        &lt;input
+                            type=&quot;search&quot;
+                            id=&quot;perfume-search&quot;
+                            name=&quot;query&quot;
+                            placeholder=&quot;Search perfumes, brands, notes...&quot;
+                        &gt;
+                        &lt;button type=&quot;button&quot; disabled&gt;Search&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;img class=&quot;hero-image&quot; src=&quot;images/toynew.jpg&quot;
+                 alt=&quot;Colourful Moschino perfume bottles shaped like teddy bears&quot;
+                 width=&quot;1650&quot; height=&quot;2048&quot;&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Fragrance families --&gt;
+        &lt;section class=&quot;families&quot; id=&quot;notes&quot;&gt;
+            &lt;h2&gt;EXPLORE BY FRAGRANCE FAMILY&lt;/h2&gt;
+
+            &lt;ul class=&quot;family-list&quot;&gt;
+                &lt;li&gt;
+                    &lt;a href=&quot;#perfumes&quot; class=&quot;floral&quot;&gt;Floral&lt;/a&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;Rose&lt;/li&gt;
+                        &lt;li&gt;Jasmine&lt;/li&gt;
+                        &lt;li&gt;Peony&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;a href=&quot;#perfumes&quot; class=&quot;gourmand&quot;&gt;Gourmand&lt;/a&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;Vanilla&lt;/li&gt;
+                        &lt;li&gt;Caramel&lt;/li&gt;
+                        &lt;li&gt;Chocolate&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;a href=&quot;#perfumes&quot; class=&quot;woody&quot;&gt;Woody&lt;/a&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;Sandalwood&lt;/li&gt;
+                        &lt;li&gt;Cedar&lt;/li&gt;
+                        &lt;li&gt;Vetiver&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;a href=&quot;#perfumes&quot; class=&quot;amber&quot;&gt;Amber&lt;/a&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;Benzoin&lt;/li&gt;
+                        &lt;li&gt;Labdanum&lt;/li&gt;
+                        &lt;li&gt;Vanilla&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;a href=&quot;#perfumes&quot; class=&quot;fresh&quot;&gt;Fresh&lt;/a&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;Bergamot&lt;/li&gt;
+                        &lt;li&gt;Lemon&lt;/li&gt;
+                        &lt;li&gt;Green tea&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Popular perfumes --&gt;
+        &lt;section class=&quot;popular&quot; id=&quot;perfumes&quot;&gt;
+            &lt;div class=&quot;section-heading&quot;&gt;
+                &lt;h2&gt;Popular Fragrances&lt;/h2&gt;
+                &lt;a href=&quot;#comparison&quot;&gt;VIEW ALL →&lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;perfume-grid&quot;&gt;
+
+                &lt;article class=&quot;perfume-card&quot;&gt;
+                    &lt;div class=&quot;perfume-image&quot;&gt;
+                        &lt;img src=&quot;images/chanel-coco-mademoiselle.jpg&quot;
+                        alt=&quot;Chanel Coco Mademoiselle perfume&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;h3&gt;Coco Mademoiselle&lt;/h3&gt;
+                    &lt;p class=&quot;brand&quot;&gt;Chanel&lt;/p&gt;
+                    &lt;p class=&quot;family-name&quot;&gt;Amber Floral&lt;/p&gt;
+                &lt;/article&gt;
+
+                &lt;article class=&quot;perfume-card&quot;&gt;
+                    &lt;div class=&quot;perfume-image&quot;&gt;
+                        &lt;img src=&quot;images/s2373868-main-zoom.webp&quot;
+                             alt=&quot;Dior J`adore&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;h3&gt;J`adore&lt;/h3&gt;
+                    &lt;p class=&quot;brand&quot;&gt;Dior&lt;/p&gt;
+                    &lt;p class=&quot;family-name&quot;&gt;Floral Fruity&lt;/p&gt;
+                &lt;/article&gt;
+
+                &lt;article class=&quot;perfume-card&quot;&gt;
+                    &lt;div class=&quot;perfume-image&quot;&gt;
+                        &lt;img src=&quot;images/libre___190827.webp&quot;
+                             alt=&quot;Yves Saint Laurent Libre perfume&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;h3&gt;Libre&lt;/h3&gt;
+                    &lt;p class=&quot;brand&quot;&gt;Yves Saint Laurent&lt;/p&gt;
+                    &lt;p class=&quot;family-name&quot;&gt;Amber Fougère&lt;/p&gt;
+                &lt;/article&gt;
+
+                &lt;article class=&quot;perfume-card&quot;&gt;
+                    &lt;div class=&quot;perfume-image&quot;&gt;
+                        &lt;img src=&quot;images/OIP.webp&quot;
+                             alt=&quot;Maison Francis Kurkdjian Baccarat Rouge 540 perfume&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;h3&gt;Baccarat Rouge 540&lt;/h3&gt;
+                    &lt;p class=&quot;brand&quot;&gt;Maison Francis Kurkdjian&lt;/p&gt;
+                    &lt;p class=&quot;family-name&quot;&gt;Amber Floral&lt;/p&gt;
+                &lt;/article&gt;
+
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Editorial cards --&gt;
+        &lt;section class=&quot;sillage-edit&quot; id=&quot;sillage-edit&quot;&gt;
+            &lt;div class=&quot;section-heading&quot;&gt;
+                &lt;h2&gt;The Sillage Edit&lt;/h2&gt;
+            &lt;/div&gt;
+            &lt;p class=&quot;edit-intro&quot;&gt;A little inspiration for your next fragrance discovery.&lt;/p&gt;
+
+            &lt;div class=&quot;edit-grid&quot;&gt;
+                &lt;article class=&quot;edit-card&quot;&gt;
+                    &lt;img src=&quot;images/families.webp&quot;
+                         alt=&quot;Wood, flowers, amber and citrus representing fragrance families&quot;
+                         width=&quot;1500&quot; height=&quot;1000&quot; loading=&quot;lazy&quot;&gt;
+                    &lt;div class=&quot;edit-content&quot;&gt;
+                        &lt;p class=&quot;edit-category&quot;&gt;FRAGRANCE GUIDE&lt;/p&gt;
+                        &lt;h3&gt;Explore Fragrance Families&lt;/h3&gt;
+                        &lt;p&gt;From floral to woody, discover the families that help describe a fragrance.&lt;/p&gt;
+                        &lt;a href=&quot;#notes&quot;&gt;Explore the families →&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+
+                &lt;article class=&quot;edit-card&quot;&gt;
+                    &lt;img class=&quot;signature-image&quot; src=&quot;images/ownscent.webp&quot;
+                         alt=&quot;Decorative glass perfume bottle on a beige background&quot;
+                         width=&quot;1600&quot; height=&quot;1600&quot; loading=&quot;lazy&quot;&gt;
+                    &lt;div class=&quot;edit-content&quot;&gt;
+                        &lt;p class=&quot;edit-category&quot;&gt;SCENT INSPIRATION&lt;/p&gt;
+                        &lt;h3&gt;Find Your Signature Scent&lt;/h3&gt;
+                        &lt;p&gt;Start with your favourite fragrance family and explore scents at your own pace.&lt;/p&gt;
+                        &lt;a href=&quot;#scent-finder&quot;&gt;Discover the steps →&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+
+                &lt;article class=&quot;edit-card&quot;&gt;
+                    &lt;img src=&quot;images/profilesfr.png&quot;
+                         alt=&quot;A collection of perfume bottles arranged on two shelves&quot;
+                         width=&quot;1200&quot; height=&quot;630&quot; loading=&quot;lazy&quot;&gt;
+                    &lt;div class=&quot;edit-content&quot;&gt;
+                        &lt;p class=&quot;edit-category&quot;&gt;PERFUME DISCOVERY&lt;/p&gt;
+                        &lt;h3&gt;Compare Fragrance Profiles&lt;/h3&gt;
+                        &lt;p&gt;Discover how popular perfumes differ in their families and character.&lt;/p&gt;
+                        &lt;a href=&quot;#comparison&quot;&gt;Compare the fragrances →&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/article&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Comparison table --&gt;
+        &lt;section class=&quot;comparison&quot; id=&quot;comparison&quot;&gt;
+            &lt;h2&gt;Explore Fragrance Profiles&lt;/h2&gt;
+            &lt;p&gt;Compare popular perfumes by brand and fragrance family.&lt;/p&gt;
+
+            &lt;div class=&quot;table-wrapper&quot;&gt;
+                &lt;table&gt;
+                    &lt;caption&gt;Popular fragrance comparison&lt;/caption&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th scope=&quot;col&quot;&gt;Fragrance&lt;/th&gt;
+                            &lt;th scope=&quot;col&quot;&gt;Brand&lt;/th&gt;
+                            &lt;th scope=&quot;col&quot;&gt;Family&lt;/th&gt;
+                            &lt;th scope=&quot;col&quot;&gt;Character&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Coco Mademoiselle&lt;/td&gt;
+                            &lt;td&gt;Chanel&lt;/td&gt;
+                            &lt;td&gt;Amber Floral&lt;/td&gt;
+                            &lt;td&gt;Elegant, fresh&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;J`adore&lt;/td&gt;
+                            &lt;td&gt;Dior&lt;/td&gt;
+                            &lt;td&gt;Floral Fruity&lt;/td&gt;
+                            &lt;td&gt;Warm, sweet&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Libre&lt;/td&gt;
+                            &lt;td&gt;Yves Saint Laurent&lt;/td&gt;
+                            &lt;td&gt;Amber Fougère&lt;/td&gt;
+                            &lt;td&gt;Floral, aromatic&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Baccarat Rouge 540&lt;/td&gt;
+                            &lt;td&gt;Maison Francis Kurkdjian&lt;/td&gt;
+                            &lt;td&gt;Amber Floral&lt;/td&gt;
+                            &lt;td&gt;Woody, amber&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Ordered list --&gt;
+        &lt;section class=&quot;scent-finder&quot; id=&quot;scent-finder&quot;&gt;
+            &lt;h2&gt;Find Your Signature Scent&lt;/h2&gt;
+            &lt;p&gt;Discovering a fragrance starts with a few simple steps.&lt;/p&gt;
+
+            &lt;ol&gt;
+                &lt;li&gt;Explore different fragrance families.&lt;/li&gt;
+                &lt;li&gt;Discover perfumes and their characteristics.&lt;/li&gt;
+                &lt;li&gt;Compare fragrance profiles.&lt;/li&gt;
+                &lt;li&gt;Choose a scent that matches your preferences.&lt;/li&gt;
+            &lt;/ol&gt;
+        &lt;/section&gt;
+
+        &lt;!-- Information sections --&gt;
+        &lt;section class=&quot;information&quot; id=&quot;brands&quot;&gt;
+            &lt;h2&gt;Discover More About Sillage&lt;/h2&gt;
+            &lt;p&gt;
+                Sillage is an independent fragrance encyclopedia
+                designed for exploring perfumes, brands and notes.
+            &lt;/p&gt;
+            &lt;a href=&quot;about.html&quot; class=&quot;about-link&quot;&gt;
+                About the Project →
+            &lt;/a&gt;
+        &lt;/section&gt;
+
+        &lt;section class=&quot;community&quot; id=&quot;community&quot;&gt;
+            &lt;h2&gt;A Community of Fragrance Lovers&lt;/h2&gt;
+            &lt;p&gt;
+                Share impressions, discover new scents and explore
+                the world of perfumery together.
+            &lt;/p&gt;
+            &lt;p class=&quot;coming-soon&quot;&gt;Community features are coming soon.&lt;/p&gt;
+        &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    &lt;footer class=&quot;site-footer&quot;&gt;
+        &lt;p&gt;SILLAGE — THE FRAGRANCE ENCYCLOPEDIA&lt;/p&gt;
+        &lt;p&gt;Educational web project · 2026&lt;/p&gt;
+        &lt;a href=&quot;about.html&quot;&gt;About Sillage&lt;/a&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details><details><summary>style.css</summary><pre><code>@import url(&#x27;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap&#x27;);
+
+:root {
+    --background: #F7F4EF;
+    --text: #25221F;
+    --muted: #625B54;
+    --accent: #B99475;
+}
+
+/* Загальні налаштування та блочна модель. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: &#x27;Inter&#x27;, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Спільні контейнери та заголовки розділів. */
+.popular,
+.sillage-edit,
+.comparison,
+.scent-finder,
+.information,
+.community {
+    width: min(calc(100% - 2.5rem), 77.5rem);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 45px 0 85px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.comparison h2,
+.scent-finder h2,
+.information h2,
+.community h2 {
+    font-family: &#x27;Cormorant Garamond&#x27;, serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.section-heading a {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Шапка та навігація. */
+.site-header {
+    padding: 0 clamp(1rem, 5vw, 4.375rem);
+}
+
+.header-top {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.tagline {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: &#x27;Cormorant Garamond&#x27;, serif;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 25px;
+    font-size: 27px;
+}
+
+.main-nav {
+    border-top: 1px solid #DCD6CF;
+    border-bottom: 1px solid #DCD6CF;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 45px;
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+}
+
+.main-nav a {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.main-nav a:hover {
+    color: var(--accent);
+}
+
+.menu-toggle,
+.menu-state {
+    display: none;
+}
+
+/* Головний екран і макет пошуку. */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 55px clamp(1.25rem, 3vw, 1.875rem) 65px;
+}
+
+.hero-content {
+    min-width: 0;
+    animation: appear .65s ease-out;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 38vw, 30rem);
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    font-family: &#x27;Cormorant Garamond&#x27;, serif;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0 0 30px;
+}
+
+.hero-content &gt; p {
+    max-width: 720px;
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.search-form {
+    max-width: 800px;
+    margin: auto;
+}
+
+.search-form label {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--muted);
+}
+
+.search-box {
+    display: flex;
+    background: white;
+    border: 1px solid #E7E1DA;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-box input[type=&quot;search&quot;] {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 22px 28px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box button {
+    border: none;
+    background: var(--text);
+    color: white;
+    padding: 0 30px;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+}
+
+.search-box:focus-within {
+    border-color: var(--text);
+}
+
+/* Пошук поки є елементом макета. */
+.search-box button:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+/* Парфумерні сімейства. */
+.families {
+    text-align: center;
+    padding: 15px 20px 115px;
+}
+
+.families h2 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.family-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+.family-list a {
+    display: block;
+    min-width: 140px;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.family-list ul {
+    list-style-type: circle;
+    list-style-position: outside;
+    margin: 18px 0 0;
+    padding-left: 28px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.floral { background: #D8A6AE; }
+.gourmand { background: #C4A4BB; }
+.woody { background: #B99475; }
+.amber { background: #D8B36A; }
+.fresh { background: #A9C9BE; }
+
+/* Картки ароматів. */
+.perfume-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+}
+
+.perfume-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.perfume-image {
+    height: 285px;
+    background: #FFFF;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.perfume-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.perfume-card h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 16px 0 8px;
+}
+
+.brand {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+.family-name {
+    font-size: 12px;
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+/* Редакційні матеріали. */
+#sillage-edit {
+    border-top: 1px solid #DED8D0;
+}
+
+.edit-intro {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.edit-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.edit-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Кадрування фотографії флакона. */
+.edit-card .signature-image {
+    object-position: center 65%;
+}
+
+.edit-content {
+    padding: 24px;
+}
+
+.edit-category {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.edit-card h3 {
+    font-family: &#x27;Cormorant Garamond&#x27;, serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.edit-card h3 + p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 14px 0 20px;
+}
+
+.edit-card a {
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.comparison,
+.scent-finder,
+.information,
+.community {
+    border-top: 1px solid #DED8D0;
+}
+
+.comparison &gt; p,
+.scent-finder &gt; p,
+.information &gt; p,
+.community &gt; p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* Таблиця порівняння. */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 35px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+caption {
+    text-align: left;
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 20px;
+    border-bottom: 1px solid #E8E2DB;
+    font-size: 14px;
+}
+
+th {
+    background: #EEE8E1;
+    font-weight: 600;
+}
+
+/* Пошук власного аромату та сторінка про проєкт. */
+.scent-finder ol {
+    padding-left: 25px;
+    line-height: 2.5;
+}
+
+.information {
+    overflow-wrap: anywhere;
+}
+
+.information h1 {
+    font-family: &#x27;Cormorant Garamond&#x27;, serif;
+    font-size: clamp(2rem, 5vw, 2.875rem);
+    font-weight: 500;
+}
+
+.information section {
+    margin-bottom: 35px;
+}
+
+.information section p,
+.information li {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.about-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 25px;
+    border: 1px solid var(--text);
+}
+
+.coming-soon {
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Нижній колонтитул. */
+.site-footer {
+    text-align: center;
+    background: #EEE8E1;
+    padding: 45px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* Переходи, наведення та поява контенту. */
+a,
+button,
+.perfume-card,
+.edit-card {
+    transition: color .2s, background .2s, transform .2s, box-shadow .2s;
+}
+
+.perfume-card:hover,
+.edit-card:hover {
+    transform: translateY(-.3rem);
+    box-shadow: 0 .6rem 1.5rem #25221f14;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Планшети та вузькі вікна. */
+@media screen and (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .perfume-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 0;
+    }
+
+    .logo {
+        position: static;
+        transform: none;
+    }
+
+    .main-nav ul {
+        gap: 20px;
+    }
+}
+
+@media screen and (min-width: 551px) and (max-width: 900px) {
+    .site-header {
+        padding-inline: 1.5rem;
+    }
+
+    .edit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Смартфони: одна колонка та меню на HTML/CSS. */
+@media screen and (max-width: 550px) {
+    .header-top {
+        min-height: auto;
+        padding-block: 1rem;
+    }
+
+    .tagline {
+        font-size: .6rem;
+    }
+
+    .menu-state {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .menu-state:focus-visible + .menu-toggle {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        width: 100%;
+        padding: .8rem;
+        border: 1px solid #dcd6cf;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .main-nav {
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        border: 0;
+        transition: max-height .3s ease, visibility .3s;
+    }
+
+    .menu-state:checked ~ .main-nav {
+        max-height: 25rem;
+        visibility: visible;
+        border-bottom: 1px solid #dcd6cf;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: .25rem;
+    }
+
+    .main-nav a {
+        display: block;
+        padding: .8rem;
+    }
+
+    .hero {
+        padding-block: 35px;
+    }
+
+    .perfume-grid,
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        gap: 15px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .section-heading h2,
+    .comparison h2,
+    .scent-finder h2,
+    .information h2,
+    .community h2 {
+        font-size: 2rem;
+    }
+
+    .search-box input[type=&quot;search&quot;] {
+        padding: 1rem .6rem;
+    }
+
+    .search-box button {
+        padding: 0 15px;
+    }
+
+    .families {
+        padding-bottom: 3rem;
+    }
+
+    .family-list {
+        gap: .8rem;
+    }
+
+    .family-list &gt; li {
+        flex: 1 1 8rem;
+    }
+
+    .family-list a {
+        min-width: 0;
+    }
+
+    .perfume-image {
+        height: 16rem;
+    }
+
+    th,
+    td {
+        padding: .8rem;
+    }
+
+    .table-wrapper table {
+        min-width: 34rem;
+    }
+}
+
+/* Горизонтальна орієнтація з невеликою висотою вікна. */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        padding-block: 1.5rem;
+    }
+
+    .hero-image {
+        height: 16rem;
+    }
+}
+
+/* Врахування налаштувань зменшення руху. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</code></pre></details></section>
+<section id="task2"><p class="eyebrow">03 / ЗАВДАННЯ №2</p><h2>Таблиці та плаваючі блоки</h2><p>Табличний макет варіанта 3 містить жовті верхню та нижню області, синю ліву колонку, верхній червоний блок і дві внутрішні колонки. У варіанті 4 верхнього червоного блока немає. Кольори, нумерацію та взаємне розташування відтворено за схемами на сторінці 4 PDF.</p><p>Фіксовані макети мають ширину 720px. Гумові займають 90% доступного контейнера; ширини колонок задано у відсотках. Таблична верстка задає ширини колонок 26% і 74% через <code>colgroup</code> та CSS, використовує вкладені таблиці, <code>colspan</code> і <code>rowspan</code>. Блокова — <code>float: left/right</code>, а нижня область очищує обтікання через <code>clear: both</code>.</p><article class="demo"><h3>Фіксована таблична — варіант 3</h3><a class="button" href="examples/lab3/layouts/table-fixed.html">Відкрити макет ↗</a><iframe title="Фіксована Таблична" src="examples/lab3/layouts/table-fixed.html" loading="lazy"></iframe><details><summary>layouts/table-fixed.html</summary><pre><code>&lt;!DOCTYPE html&gt;&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Фіксована таблична верстка — варіант 3&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../css/layouts.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;a class=&quot;back&quot; href=&quot;../index.html#task2&quot;&gt;← До звіту&lt;/a&gt;&lt;h1&gt;Фіксована таблична верстка — варіант 3&lt;/h1&gt;&lt;p&gt;Ширина макета — 720px. На вузькому екрані область демонстрації прокручується горизонтально.&lt;/p&gt;&lt;div class=&quot;viewport&quot;&gt;&lt;table class=&quot;scheme table-layout fixed&quot; aria-label=&quot;Макет варіанта 3&quot;&gt;&lt;colgroup&gt;&lt;col class=&quot;table-sidebar&quot;&gt;&lt;col class=&quot;table-content&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;yellow label&quot;&gt;&lt;span class=&quot;logo-box&quot;&gt;&lt;/span&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;blue side&quot;&gt;2&lt;/td&gt;&lt;td&gt;&lt;table class=&quot;inner-table&quot; aria-label=&quot;Внутрішні області&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;red&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;white&quot;&gt;3&lt;/td&gt;&lt;td rowspan=&quot;2&quot; class=&quot;blue&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;red&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;yellow foot&quot;&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details></article><article class="demo"><h3>Гумова таблична — варіант 3</h3><a class="button" href="examples/lab3/layouts/table-fluid.html">Відкрити макет ↗</a><iframe title="Гумова Таблична" src="examples/lab3/layouts/table-fluid.html" loading="lazy"></iframe><details><summary>layouts/table-fluid.html</summary><pre><code>&lt;!DOCTYPE html&gt;&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Гумова таблична верстка — варіант 3&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../css/layouts.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;a class=&quot;back&quot; href=&quot;../index.html#task2&quot;&gt;← До звіту&lt;/a&gt;&lt;h1&gt;Гумова таблична верстка — варіант 3&lt;/h1&gt;&lt;p&gt;Ширина макета — 90% контейнера, пропорції колонок задано у відсотках. Мінімальна ширина — 280px.&lt;/p&gt;&lt;div class=&quot;viewport&quot;&gt;&lt;table class=&quot;scheme table-layout fluid&quot; aria-label=&quot;Макет варіанта 3&quot;&gt;&lt;colgroup&gt;&lt;col class=&quot;table-sidebar&quot;&gt;&lt;col class=&quot;table-content&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;yellow label&quot;&gt;&lt;span class=&quot;logo-box&quot;&gt;&lt;/span&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;blue side&quot;&gt;2&lt;/td&gt;&lt;td&gt;&lt;table class=&quot;inner-table&quot; aria-label=&quot;Внутрішні області&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;red&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;white&quot;&gt;3&lt;/td&gt;&lt;td rowspan=&quot;2&quot; class=&quot;blue&quot;&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;red&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;yellow foot&quot;&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details></article><article class="demo"><h3>Фіксована блокова (float) — варіант 4</h3><a class="button" href="examples/lab3/layouts/float-fixed.html">Відкрити макет ↗</a><iframe title="Фіксована Блокова (float)" src="examples/lab3/layouts/float-fixed.html" loading="lazy"></iframe><details><summary>layouts/float-fixed.html</summary><pre><code>&lt;!DOCTYPE html&gt;&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Фіксована блокова верстка (float) — варіант 4&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../css/layouts.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;a class=&quot;back&quot; href=&quot;../index.html#task2&quot;&gt;← До звіту&lt;/a&gt;&lt;h1&gt;Фіксована блокова верстка (float) — варіант 4&lt;/h1&gt;&lt;p&gt;Ширина макета — 720px. На вузькому екрані область демонстрації прокручується горизонтально.&lt;/p&gt;&lt;div class=&quot;viewport&quot;&gt;&lt;div class=&quot;scheme float-layout fixed&quot;&gt;&lt;div class=&quot;yellow label&quot;&gt;&lt;span class=&quot;logo-box&quot;&gt;&lt;/span&gt;1&lt;/div&gt;&lt;div class=&quot;float-middle&quot;&gt;&lt;div class=&quot;blue float-left&quot;&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;float-content&quot;&gt;&lt;div class=&quot;white float-center&quot;&gt;3&lt;div class=&quot;red&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;blue float-right&quot;&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;yellow foot&quot;&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details></article><article class="demo"><h3>Гумова блокова (float) — варіант 4</h3><a class="button" href="examples/lab3/layouts/float-fluid.html">Відкрити макет ↗</a><iframe title="Гумова Блокова (float)" src="examples/lab3/layouts/float-fluid.html" loading="lazy"></iframe><details><summary>layouts/float-fluid.html</summary><pre><code>&lt;!DOCTYPE html&gt;&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Гумова блокова верстка (float) — варіант 4&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;../css/layouts.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;a class=&quot;back&quot; href=&quot;../index.html#task2&quot;&gt;← До звіту&lt;/a&gt;&lt;h1&gt;Гумова блокова верстка (float) — варіант 4&lt;/h1&gt;&lt;p&gt;Ширина макета — 90% контейнера, пропорції колонок задано у відсотках. Мінімальна ширина — 280px.&lt;/p&gt;&lt;div class=&quot;viewport&quot;&gt;&lt;div class=&quot;scheme float-layout fluid&quot;&gt;&lt;div class=&quot;yellow label&quot;&gt;&lt;span class=&quot;logo-box&quot;&gt;&lt;/span&gt;1&lt;/div&gt;&lt;div class=&quot;float-middle&quot;&gt;&lt;div class=&quot;blue float-left&quot;&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;float-content&quot;&gt;&lt;div class=&quot;white float-center&quot;&gt;3&lt;div class=&quot;red&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;blue float-right&quot;&gt;4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;yellow foot&quot;&gt;5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details></article><details><summary>css/layouts.css</summary><pre><code>*{box-sizing:border-box}body{margin:0;padding:1.5rem;background:#f5f5f5;color:#202020;font:1rem Arial,sans-serif}h1{font-size:1.5rem}.back{display:inline-block;margin-bottom:1rem;color:#164b86}.viewport{overflow:auto;padding:1rem;background:white}.scheme{border:2px solid #222;box-shadow:5px 5px #999;font:bold 1.5rem Arial,sans-serif}.fixed{width:720px}.fluid{width:90%;min-width:280px;margin-inline:auto}.yellow{background:#ffd000}.blue{background:#3462f5}.red{background:#ff5050}.white{background:white}.label{height:60px;position:relative;text-align:right;padding:1rem}.logo-box{position:absolute;left:1rem;top:1rem;width:25%;height:1.5rem;background:white;border:1px solid #222}.foot{height:60px;padding:1rem}.table-layout{border-collapse:collapse;table-layout:fixed}.table-layout td{border:2px solid #222}.table-sidebar{width:26%}.table-content{width:74%}.side{text-align:center}.inner-table{width:100%;height:330px;border-spacing:16px;table-layout:fixed}.inner-table td{border:1px solid #999;text-align:center}.inner-table .red{height:40px}.float-middle{height:360px;background:white}.float-left{float:left;width:26%;height:100%;border-right:2px solid #222;display:table}.float-left span{display:table-cell;vertical-align:middle;text-align:center}.float-content{float:right;width:74%;height:100%;padding:16px}.float-right{float:right;width:36%;height:100%;border:1px solid #999;text-align:center;padding-top:130px}.float-center{float:left;width:55%;height:100%;position:relative;border:1px solid #999;text-align:center;padding-top:130px}.float-center .red{position:absolute;bottom:0;left:0;width:100%;height:40px;border-top:1px solid #999}.float-layout .foot{clear:both;border-top:2px solid #222}.float-layout .label{border-bottom:2px solid #222}p{line-height:1.6;max-width:65rem}
+</code></pre></details><p><strong>Порівняння:</strong> фіксований макет має передбачувані розміри, але потребує прокручування на вузькому екрані. Гумовий краще використовує доступну ширину. Таблична розмітка зручна для табличних даних; для структури сучасної сторінки доцільніші Flexbox та Grid. Float вимагає контролю обтікання.</p></section>
+<section id="task3"><p class="eyebrow">04 / ЗАВДАННЯ №3</p><h2>Flexbox — варіант 3</h2><p>Відтворено навчальний макет курсів програмування: три картки, фотогалерея, блок про професійний розвиток та помаранчевий банер. Контент збережено за тематикою оригіналу. Фото й логотипи вилучено з наданого PDF; їхня роздільна здатність обмежена якістю джерела.</p><p><code>.course-list</code>, <code>.gallery</code>, <code>.career</code> та <code>.payment</code> — flex-контейнери. Картки мають <code>flex: 1</code>; усередині використано вертикальний Flexbox і <code>margin-top: auto</code> для вирівнювання нижніх елементів. Кнопки «Детальніше» реалізовано через <code>details/summary</code>.</p><a class="button" href="examples/lab3/flexbox.html">Відкрити сторінку Flexbox ↗</a><figure><a href="images/lab3/courses-desktop.png"><img loading="lazy" src="images/lab3/courses-desktop.png" alt="Flexbox: десктопна версія, 1440 × 1000"></a><figcaption>Flexbox: десктопна версія, 1440 × 1000</figcaption></figure><details><summary>flexbox.html</summary><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;meta name=&quot;description&quot; content=&quot;Навчальна верстка курсів програмування за макетом варіанта 3.&quot;&gt;&lt;title&gt;Курси програмування — варіант 3&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/courses.css&quot;&gt;&lt;/head&gt;
+&lt;body&gt;&lt;a class=&quot;report-link&quot; href=&quot;index.html#task3&quot;&gt;← До звіту&lt;/a&gt;&lt;main class=&quot;course-page&quot;&gt;&lt;section class=&quot;popular-courses&quot; aria-labelledby=&quot;courses-heading&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;ПОПУЛЯРНІ НАПРЯМКИ&lt;/p&gt;&lt;h1 id=&quot;courses-heading&quot;&gt;КУРСІВ ПРОГРАМУВАННЯ&lt;/h1&gt;&lt;div class=&quot;course-list&quot;&gt;&lt;article class=&quot;course-card&quot;&gt;&lt;img src=&quot;assets/courses/javascript.png&quot; alt=&quot;JAVASCRIPT Complex&quot; width=&quot;45&quot; height=&quot;48&quot;&gt;&lt;h2&gt;JAVASCRIPT&lt;/h2&gt;&lt;p class=&quot;subtitle&quot;&gt;Комплексний курс&lt;/p&gt;&lt;div class=&quot;facts&quot;&gt;&lt;p&gt;Стартовий рівень: початківець&lt;/p&gt;&lt;p&gt;Тривалість: 5–11 місяців&lt;/p&gt;&lt;p&gt;Ціна: від 14500 грн.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;places&quot;&gt;Залишилось 3 місця&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Детальніше&lt;/summary&gt;&lt;p&gt;Практичне навчання JAVASCRIPT з нуля: заняття з викладачем, домашні завдання та підсумковий проєкт.&lt;/p&gt;&lt;/details&gt;&lt;/article&gt;&lt;article class=&quot;course-card&quot;&gt;&lt;img src=&quot;assets/courses/java.png&quot; alt=&quot;JAVA Complex&quot; width=&quot;45&quot; height=&quot;48&quot;&gt;&lt;h2&gt;JAVA&lt;/h2&gt;&lt;p class=&quot;subtitle&quot;&gt;Комплексний курс&lt;/p&gt;&lt;div class=&quot;facts&quot;&gt;&lt;p&gt;Стартовий рівень: початківець&lt;/p&gt;&lt;p&gt;Тривалість: 6–11 місяців&lt;/p&gt;&lt;p&gt;Ціна: від 14500 грн.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;places&quot;&gt;Залишилось 6 місця&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Детальніше&lt;/summary&gt;&lt;p&gt;Практичне навчання JAVA з нуля: заняття з викладачем, домашні завдання та підсумковий проєкт.&lt;/p&gt;&lt;/details&gt;&lt;/article&gt;&lt;article class=&quot;course-card&quot;&gt;&lt;img src=&quot;assets/courses/python.png&quot; alt=&quot;PYTHON Complex&quot; width=&quot;45&quot; height=&quot;48&quot;&gt;&lt;h2&gt;PYTHON&lt;/h2&gt;&lt;p class=&quot;subtitle&quot;&gt;Комплексний курс&lt;/p&gt;&lt;div class=&quot;facts&quot;&gt;&lt;p&gt;Стартовий рівень: початківець&lt;/p&gt;&lt;p&gt;Тривалість: 6–11 місяців&lt;/p&gt;&lt;p&gt;Ціна: від 14500 грн.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;places&quot;&gt;Залишилось 4 місця&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Детальніше&lt;/summary&gt;&lt;p&gt;Практичне навчання PYTHON з нуля: заняття з викладачем, домашні завдання та підсумковий проєкт.&lt;/p&gt;&lt;/details&gt;&lt;/article&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;gallery&quot; aria-label=&quot;Фото навчання&quot;&gt;&lt;img src=&quot;assets/courses/photo-1.png&quot; alt=&quot;Практичне заняття з програмування, фото 1&quot; width=&quot;160&quot; height=&quot;111&quot;&gt;&lt;img src=&quot;assets/courses/photo-2.png&quot; alt=&quot;Практичне заняття з програмування, фото 2&quot; width=&quot;160&quot; height=&quot;111&quot;&gt;&lt;img src=&quot;assets/courses/photo-3.png&quot; alt=&quot;Практичне заняття з програмування, фото 3&quot; width=&quot;160&quot; height=&quot;111&quot;&gt;&lt;img src=&quot;assets/courses/photo-4.png&quot; alt=&quot;Практичне заняття з програмування, фото 4&quot; width=&quot;160&quot; height=&quot;111&quot;&gt;&lt;/section&gt;&lt;section class=&quot;career&quot;&gt;&lt;img class=&quot;graduate&quot; src=&quot;assets/courses/graduate.png&quot; alt=&quot;Випускниця з папкою навчальних матеріалів&quot; width=&quot;300&quot; height=&quot;333&quot;&gt;&lt;div class=&quot;career-content&quot;&gt;&lt;h2&gt;ВІД НОВАЧКА ДО PRO-РОЗРОБНИКА&lt;/h2&gt;&lt;div class=&quot;career-text&quot;&gt;&lt;p&gt;Робота в IT - це високі зарплати, можливість віддаленої співпраці із закордонними компаніями і свобода вибору. Але є і мінуси. Низький старт - головний з них. Фахівцю без досвіду складно отримати робочий стаж, а зарплата коливається на рівні мінімальної.&lt;/p&gt;&lt;p&gt;На курсах з інкубатором наші студенти отримують додаткових 5 місяців досвіду, який так сильно вимагають роботодавці.&lt;/p&gt;&lt;p&gt;З таким резюме ви станете бажаним кандидатом для будь-якої компанії.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;footer class=&quot;payment&quot;&gt;&lt;h2&gt;НАВЧАЙСЯ ЗАРАЗ, СПЛАЧУЙ ПОТІМ&lt;/h2&gt;&lt;p&gt;&lt;span class=&quot;check&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt; РОЗТЕРМІНУВАННЯ НА 24 МІСЯЦІ&lt;/p&gt;&lt;/footer&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>css/courses.css</summary><pre><code>*{box-sizing:border-box}body{margin:0;background:white;color:#252525;font-family:Arial,Helvetica,sans-serif}.report-link{display:block;width:min(96%,60rem);margin:1rem auto;color:#235d90;font-size:.85rem}.course-page{width:min(96%,60rem);margin:0 auto 3rem}.popular-courses{background:#262626;color:white;padding:1.8rem .9rem .8rem}.eyebrow{text-align:center;font-size:.9rem;font-weight:900;margin:0}h1{color:#ff902d;text-align:center;font-size:1.5rem;font-weight:900;margin:0 0 2.3rem}.course-list{display:flex;justify-content:space-between;gap:3rem}.course-card{flex:1;min-width:0;border:1px solid #424242;border-radius:1rem;overflow:hidden;text-align:center;background:#222;display:flex;flex-direction:column;align-items:center;padding-top:1.2rem}.course-card:nth-child(2){border-color:#a36930}.course-card&gt;img{width:3.2rem;height:3.5rem;object-fit:contain}.course-card h2{font-size:.95rem;font-weight:900;margin:.65rem 0 0}.subtitle{color:#ff931f;font-size:.8rem;font-weight:bold;margin:0}.facts{font-size:.8rem;text-align:left;padding:1.3rem .7rem;line-height:1.5}.facts p{margin:0}.places{color:#299eff;font-size:.7rem;font-weight:bold;margin:1rem 0 1.5rem}details{width:100%;margin-top:auto;border-top:1px solid #444}summary{font-size:.65rem;font-weight:bold;padding:.8rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover,summary:focus-visible{background:#3a3a3a}details[open] summary{color:#ff902d}details&gt;p{font-size:.8rem;line-height:1.5;padding:0 1rem}.gallery{display:flex;gap:1.7rem;justify-content:space-between;padding:1.2rem .9rem;background:#3096f3;margin-top:1.7rem}.gallery img{width:calc((100% - 5.1rem)/4);height:auto;aspect-ratio:160/111;object-fit:cover;border-radius:.9rem}.career{display:flex;gap:1.5rem;align-items:stretch;margin-top:2rem}.graduate{width:43%;height:auto;object-fit:contain;object-position:bottom;align-self:flex-end}.career-content{flex:1;min-width:0}.career h2{color:#ff9136;font-size:1.6rem;font-weight:900;white-space:nowrap;margin:0 0 1.8rem -2.5rem}.career-text{position:relative;padding:1.6rem;line-height:1.5;font-size:.95rem;color:#666}.career-text:before,.career-text:after{content:&quot;&quot;;position:absolute;width:4rem;height:4rem;border-radius:.7rem}.career-text:before{left:0;top:0;border-top:3px solid #3096f3;border-left:3px solid #3096f3}.career-text:after{right:0;bottom:0;border-right:3px solid #ff9136;border-bottom:3px solid #ff9136}.career-text p{margin:0;text-indent:2rem}.payment{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:#ff9136;padding:1rem 3rem}.payment h2{font-size:1.55rem;line-height:1.05;color:white;margin:0;max-width:27rem;font-weight:900}.payment p{display:flex;align-items:center;gap:.7rem;font-size:.9rem;font-weight:900;white-space:nowrap}.check{color:#2d651c;border:1px solid #596c2b;border-radius:50%;font-size:2.5rem;line-height:1;width:2.7rem;text-align:center}a:focus-visible,summary:focus-visible{outline:3px solid #3096f3;outline-offset:3px}
+@media screen and (min-width:601px) and (max-width:1000px){.course-list{gap:1.2rem}.gallery{gap:1rem}.gallery img{width:calc((100% - 3rem)/4)}.career h2{white-space:normal;margin-left:0;font-size:1.3rem}.career-text{font-size:.85rem}.payment{padding:1rem 1.5rem}.payment h2{font-size:1.3rem}.payment p{font-size:.7rem}}
+@media screen and (max-width:600px){.course-page{width:calc(100% - 1.5rem)}.popular-courses{padding:1.5rem 1rem 1rem}h1{font-size:1.3rem;margin-bottom:1.5rem}.course-list{flex-direction:column;gap:1rem}.course-card{width:100%}.facts{font-size:.9rem}.places{margin-top:0}.gallery{flex-wrap:wrap;gap:.8rem;padding:.8rem;margin-top:1rem}.gallery img{width:calc((100% - .8rem)/2)}.career{flex-direction:column;gap:1rem;margin-top:1.5rem}.graduate{order:2;width:75%;max-width:22rem;align-self:center}.career h2{white-space:normal;text-align:center;font-size:1.45rem;margin:0 0 1rem}.career-text{font-size:.9rem;padding:1.3rem}.payment{flex-direction:column;align-items:flex-start;padding:1.2rem;gap:.5rem}.payment h2{font-size:1.5rem}.payment p{white-space:normal;font-size:.8rem;margin-bottom:0}}
+@media screen and (orientation:landscape) and (max-height:500px){.career{align-items:center}.graduate{max-height:24rem;object-fit:contain}}
+@media (prefers-reduced-motion:no-preference){.course-card{transition:transform .2s}.course-card:hover{transform:translateY(-.2rem)}}
+</code></pre></details></section>
+<section id="responsive"><p class="eyebrow">05 / АДАПТИВНІСТЬ</p><h2>Десктоп, планшет і смартфон</h2><div class="table-scroll"><table><thead><tr><th>Сторінка</th><th>Десктоп</th><th>Планшет</th><th>Смартфон</th></tr></thead><tbody><tr><td>Sillage</td><td>Понад 900px: 4 картки, 3 статті, горизонтальне меню</td><td>551–900px: 2 колонки карток і статей, вертикальний hero</td><td>До 550px: 1 колонка, бургер-меню</td></tr><tr><td>Курси</td><td>Понад 1000px: 3 курси, 4 фото, двоколонковий блок</td><td>601–1000px: компактніші відступи та шрифти</td><td>До 600px: курси у стовпчик, фото 2 × 2, вертикальний банер</td></tr><tr><td>Звіт</td><td>Обмежений контейнер, повна навігація</td><td>Гнучкі відступи та перенесення меню</td><td>Менші заголовки, горизонтальне прокручування коду та таблиць</td></tr></tbody></table></div><p>У всіх документах додано <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Використано %, rem, em, vw та функції min(), calc(), clamp(). Логічний оператор <code>and</code> поєднує тип носія, діапазони ширини та орієнтацію. Для ландшафтних екранів малої висоти є окремі правила. Параметр <code>prefers-reduced-motion</code> враховує налаштування зменшення руху.</p><pre><code>@media screen and (min-width: 551px) and (max-width: 900px) { … }
+@media screen and (max-width: 550px) { … }
+@media screen and (orientation: landscape) and (max-height: 500px) { … }</code></pre><div class="screens"><figure><a href="images/lab3/site-tablet.png"><img loading="lazy" src="images/lab3/site-tablet.png" alt="Sillage: планшет, 768 × 1024"></a><figcaption>Sillage: планшет, 768 × 1024</figcaption></figure><figure><a href="images/lab3/site-mobile.png"><img loading="lazy" src="images/lab3/site-mobile.png" alt="Sillage: смартфон, 390 × 844"></a><figcaption>Sillage: смартфон, 390 × 844</figcaption></figure><figure><a href="images/lab3/courses-tablet.png"><img loading="lazy" src="images/lab3/courses-tablet.png" alt="Курси: планшет, 768 × 1024"></a><figcaption>Курси: планшет, 768 × 1024</figcaption></figure><figure><a href="images/lab3/courses-mobile.png"><img loading="lazy" src="images/lab3/courses-mobile.png" alt="Курси: смартфон, 390 × 844"></a><figcaption>Курси: смартфон, 390 × 844</figcaption></figure></div><h3>Медіазапити й стилі звіту</h3><details><summary>lab3.css</summary><pre><code>/* Додаткове оформлення звіту лабораторної №3. */
+.lab3-report .eyebrow{font-size:.75rem;letter-spacing:.1em;font-weight:bold}.lab3-report .notice{padding:1rem;background:var(--accent-light);border-left:3px solid var(--accent)}.lab3-report .button{display:inline-block;padding:.5rem 1rem;margin:.5rem 0;background:var(--accent);color:white;border-radius:.4rem;text-decoration:none}.lab3-report details{margin:1rem 0;border:1px solid var(--border);border-radius:.4rem;overflow:hidden}.lab3-report summary{padding:.7rem;cursor:pointer;font-weight:bold;overflow-wrap:anywhere}.lab3-report pre{margin:0;max-height:35rem}.lab3-report figure{margin:1.5rem 0}.lab3-report figure img{width:100%;max-height:38rem;object-fit:contain;object-position:top;border:1px solid var(--border)}.lab3-report figcaption{font-size:.8rem;color:var(--muted)}.lab3-report .screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.lab3-report .screens img{height:24rem}.lab3-report .demo{margin:1.5rem 0;padding:1rem;background:var(--background)}.lab3-report iframe{width:100%;height:38rem;display:block;border:1px solid var(--border);background:white}.lab3-report .table-scroll{overflow:auto}.lab3-report table{border-collapse:collapse;font-size:.85rem;width:100%}.lab3-report td,.lab3-report th{padding:.8rem;border:1px solid var(--border);text-align:left;vertical-align:top}.lab3-report th{background:var(--accent-light)}.lab3-report code{overflow-wrap:anywhere}.lab3-report pre code{overflow-wrap:normal}
+@media screen and (max-width:600px){.lab3-report .screens{grid-template-columns:1fr}.lab3-report table{min-width:38rem}.lab3-report .demo{padding:.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</code></pre></details></section>
+<section id="conclusions"><p class="eyebrow">06 / ВИСНОВКИ</p><h2>Результати роботи</h2><ol><li>Вдосконалено Sillage: додано доступне мобільне меню, відносні розміри, анімації та адаптацію до орієнтації екрана. Комбінований макет поєднує гнучкість із контрольованою максимальною шириною.</li><li>Створено чотири навчальні макети. Фіксована ширина забезпечує сталі розміри, а гумова змінюється разом із контейнером. Float потребує очищення обтікання.</li><li>Засобами Flexbox відтворено макет варіанта 3. Гнучкі контейнери спрощують вирівнювання карток, фотографій і текстових областей.</li><li>Медіазапити змінюють кількість колонок, напрямок Flexbox та відступи. HTML, CSS і зображення зберігаються окремо. Мобільне меню працює без JavaScript.</li></ol></section></main></div></body></html>
