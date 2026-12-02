@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторна робота №4 | ІП-44</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab4-report details { margin: 1rem 0; }
+        .lab4-report summary { cursor: pointer; font-weight: bold; }
+        .lab4-report pre { max-height: 32rem; overflow: auto; }
+        .lab4-report figure { margin: 1.25rem 0; }
+        .lab4-report figure img { width: 100%; max-width: 65rem; border: 1px solid var(--border); }
+        .lab4-report .console-screen a {
+            display: block;
+            width: 100%;
+            max-width: 555px;
+            aspect-ratio: 555 / 558;
+            overflow: hidden;
+        }
+        .lab4-report .console-screen img {
+            display: block;
+            width: 201.8%;
+            max-width: none;
+            margin-left: -101.8%;
+            border: 0;
+        }
+        .lab4-report figcaption { color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header class="report-header">
+        <div class="header-text">
+            <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h1>
+            <h2>З дисципліни «Веб-орієнтовані технології. Frontend розробка»</h2>
+            <p><strong>Виконавиця:</strong> студентка групи ІП-44 Дроздова Анастасія</p>
+        </div>
+        <img src="images/student.jpg" alt="Фото студентки Дроздової Анастасії"
+             class="student-photo" width="100" height="125">
+    </header>
+    <nav class="labs-navigation">
+        <a href="index.html#lab1">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html" aria-current="page">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="index.html#lab6">Лабораторна №6</a>
+        <a href="index.html#lab7">Лабораторна №7</a>
+        <a href="index.html#lab8">Лабораторна №8</a>
+        <a href="index.html#lab9">Лабораторна №9</a>
+    </nav>
+
+    <div class="report-layout lab4-report">
+        <aside>
+            <h3>Лабораторна робота №4</h3>
+            <nav class="side-navigation" aria-label="Розділи лабораторної №4">
+                <a href="#intro">Тема, мета й посилання</a>
+                <a href="#task1">Завдання №1</a>
+                <a href="#task2">Завдання №2</a>
+                <a href="#task3">Завдання №3</a>
+                <a href="#task4">Завдання №4</a>
+                <a href="#task5">Завдання №5</a>
+                <a href="#task6">Завдання №6</a>
+                <a href="#task7">Завдання №7</a>
+                <a href="#task8">Завдання №8</a>
+                <a href="#task9">Завдання №9</a>
+                <a href="#task10">Завдання №10</a>
+                <a href="#conclusions">Висновки</a>
+            </nav>
+        </aside>
+        <main>
+            <section id="intro">
+                <h2>Тема, мета й посилання</h2>
+                <p><strong>Тема.</strong> Основи JavaScript у HTML-документі. Шаблонні рядки, порядок обчислень, масиви, методи масивів і функції.</p>
+                <p><strong>Мета.</strong> Набути практичних навичок роботи з умовами, циклами, функціями та масивами в JavaScript і навчитися перевіряти дані HTML-форми.</p>
+                <p>Виконано варіант 3. Для завдань №1–6 і №8 застосовано умови для непарних номерів у списку групи.</p>
+                <ul>
+                    <li>Sillage — <a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026">репозиторій</a> · <a href="https://am1ata7.github.io/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/">GitHub Pages</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/index.html">локальна версія</a></li>
+                    <li>HTML-звіт — <a href="https://github.com/am1ata7/IP-44_appRECORD-DrozdovaAnastasiia-FIOT-2026">репозиторій</a> · <a href="https://am1ata7.github.io/IP-44_appRECORD-DrozdovaAnastasiia-FIOT-2026/lab4.html">адреса публікації</a></li>
+                    <li>Завдання №1–9 — <a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/tree/HEAD/examples/lab4">код у репозиторії Sillage</a> · <a href="https://am1ata7.github.io/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab4/">адреса публікації</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab4/index.html">локальна версія</a></li>
+                </ul>
+                <p>Завдання №1–9 розміщено в каталозі <code>examples/lab4</code> репозиторію Sillage. Посилання на нові сторінки GitHub Pages запрацюють після публікації змін.</p>
+            </section>
+            <section id="task1">
+                <h2>Завдання №1. Визначення знака числа</h2>
+                <p><strong>Умова.</strong> Зчитати значення через prompt, вивести його в Console шаблонним рядком і через alert повідомити знак числа. Перевірити коректність введення.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 1. Запросити число через prompt, вивести його шаблонним
+// рядком у консоль, а через alert повідомити його знак.
+function task1() {
+    const value = prompt(&quot;Введіть число:&quot;);
+    console.log(`Завдання 1. Введене значення: ${value}`);
+    if (value === null) {
+        return;
+    }
+
+    const number = Number(value.replace(&quot;,&quot;, &quot;.&quot;));
+    if (value.trim() === &quot;&quot; || !Number.isFinite(number)) {
+        alert(&quot;Введіть коректне число.&quot;);
+    } else if (number &lt; 0) {
+        alert(&quot;Число від&#x27;ємне&quot;);
+    } else if (number &gt; 0) {
+        alert(&quot;Число додатнє&quot;);
+    } else {
+        alert(&quot;Число дорівнює нулю&quot;);
+    }
+}</code></pre></details>
+                <p>Для −4 діалог показав «Число від’ємне».</p>
+                <pre aria-label="Вивід Console"><code>Завдання 1. Введене значення: -4</code></pre>
+                
+            </section>
+            <section id="task2">
+                <h2>Завдання №2. Визначення пори року</h2>
+                <p><strong>Умова.</strong> Запросити номер від 1 до 4 через prompt. Вибрати пору року за допомогою switch і передбачити гілку default. Вивести результат у Console.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 2. Запросити число від 1 до 4 і визначити пору року
+// через switch-case. Передбачити default і вивести результат у консоль.
+function task2() {
+    const number = prompt(&quot;Введіть номер пори року від 1 до 4:&quot;);
+    let result;
+
+    switch (number) {
+        case &quot;1&quot;:
+            result = &quot;зима&quot;;
+            break;
+        case &quot;2&quot;:
+            result = &quot;весна&quot;;
+            break;
+        case &quot;3&quot;:
+            result = &quot;літо&quot;;
+            break;
+        case &quot;4&quot;:
+            result = &quot;осінь&quot;;
+            break;
+        default:
+            result = &quot;Невідомий номер пори року&quot;;
+    }
+
+    console.log(&quot;Завдання 2:&quot;, result);
+}</code></pre></details>
+                <p>Для номера 3 отримано «літо».</p>
+                <pre aria-label="Вивід Console"><code>Завдання 2: літо</code></pre>
+                
+            </section>
+            <section id="task3">
+                <h2>Завдання №3. Перевірка логіна та пароля</h2>
+                <p><strong>Умова.</strong> Запросити логін Admin або User і вивести його в Console. Для відомого логіна запросити пароль. Показати привітання, повідомлення про скасування, невідомий логін або неправильний пароль.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 3. Запросити логін Admin або User і вивести його в консоль
+// шаблонним рядком. Для відомого логіна запросити відповідний пароль.
+// Повідомити про успішний вхід, скасування або невідомого користувача.
+function task3() {
+    const adminPassword = &quot;Admin123&quot;;
+    const userPassword = &quot;User123&quot;;
+    const login = prompt(&quot;Введіть логін (Admin або User):&quot;);
+    console.log(`Завдання 3. Логін: ${login}`);
+
+    if (login === null || login.trim() === &quot;&quot;) {
+        alert(&quot;Cancelled&quot;);
+        return;
+    }
+    if (login !== &quot;Admin&quot; &amp;&amp; login !== &quot;User&quot;) {
+        alert(&quot;I don&#x27;t know you&quot;);
+        return;
+    }
+
+    const password = prompt(&quot;Введіть пароль (Admin123 для Admin, User123 для User):&quot;);
+    if (password === null || password === &quot;&quot;) {
+        alert(&quot;Cancelled&quot;);
+    } else if ((login === &quot;Admin&quot; &amp;&amp; password === adminPassword) ||
+               (login === &quot;User&quot; &amp;&amp; password === userPassword)) {
+        alert(`Hello, ${login}`);
+    } else {
+        alert(&quot;Wrong password&quot;);
+    }
+}</code></pre></details>
+                <p>Для User з правильним навчальним паролем діалог показав «Hello, User».</p>
+                <pre aria-label="Вивід Console"><code>Завдання 3. Логін: User</code></pre>
+                
+            </section>
+            <section id="task4">
+                <h2>Завдання №4. Вартість замовлення</h2>
+                <p><strong>Умова.</strong> Оголосити makeTransaction(quantity, pricePerDroid), обчислити загальну вартість і повернути повідомлення у форматі з умови.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 4. Повернути повідомлення про купівлю quantity дроїдів,
+// обчисливши загальну вартість за ціною одного дроїда.
+function makeTransaction(quantity, pricePerDroid) {
+    const totalPrice = quantity * pricePerDroid;
+    return `You ordered ${quantity} droids worth ${totalPrice} credits!`;
+}
+
+
+console.log(&quot;Завдання 4:&quot;, makeTransaction(5, 300));</code></pre></details>
+                <p>П’ять дроїдів по 300 кредитів коштують 1500 кредитів.</p>
+                <pre aria-label="Вивід Console"><code>Завдання 4: You ordered 5 droids worth 1500 credits!</code></pre>
+                
+            </section>
+            <section id="task5">
+                <h2>Завдання №5. Перевірка повідомлення на спам</h2>
+                <p><strong>Умова.</strong> Повернути true, якщо повідомлення містить spam або sale в довільному регістрі. Інакше повернути false.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 5. Повернути true, якщо рядок містить spam або sale
+// у будь-якому регістрі, і false в іншому випадку.
+function checkForSpam(message) {
+    const lowerCaseMessage = message.toLowerCase();
+    return lowerCaseMessage.includes(&quot;spam&quot;) || lowerCaseMessage.includes(&quot;sale&quot;);
+}
+
+
+console.log(&quot;Завдання 5:&quot;, checkForSpam(&quot;Get this on sAlE&quot;), checkForSpam(&quot;Nice fragrance&quot;));</code></pre></details>
+                <p>Функція повернула true для рядка з «sAlE» і false для «Nice fragrance».</p>
+                <pre aria-label="Вивід Console"><code>Завдання 5: true false</code></pre>
+                
+            </section>
+            <section id="task6">
+                <h2>Завдання №6. Фільтрація масиву</h2>
+                <p><strong>Умова.</strong> За допомогою циклу та if створити новий масив з чисел, більших за заданий поріг.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 6. За допомогою циклу та if побудувати новий масив
+// з елементів numbers, більших за value.
+function filterArray(numbers, value) {
+    const result = [];
+
+    for (const number of numbers) {
+        if (number &gt; value) {
+            result.push(number);
+        }
+    }
+
+    return result;
+}
+
+
+console.log(&quot;Завдання 6:&quot;, filterArray([1, 5, 8, 12, 17], 8));</code></pre></details>
+                <p>Для порога 8 у результаті залишилися 12 і 17.</p>
+                <pre aria-label="Вивід Console"><code>Завдання 6: [12, 17]</code></pre>
+                
+            </section>
+            <section id="task7">
+                <h2>Завдання №7. Побудова масиву та сортування вставками</h2>
+                <p><strong>Умова.</strong> Запросити розмір масиву A, побудувати B за формулою B[i] = max(A) × A[i] і вивести обидва масиви. Відсортувати B за спаданням методом вставки.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 7, варіант 3. Задати довжину A через prompt, побудувати
+// B за формулою B[i] = max(A) * A[i], вивести A та B, а потім
+// відсортувати B за спаданням методом вставки.
+function buildArray(numbers) {
+    let max = numbers[0];
+    for (const number of numbers) {
+        if (number &gt; max) {
+            max = number;
+        }
+    }
+
+    const result = [];
+    for (const number of numbers) {
+        result.push(max * number);
+    }
+    return result;
+}
+
+function insertionSortDescending(numbers) {
+    const result = numbers.slice();
+
+    for (let i = 1; i &lt; result.length; i++) {
+        const current = result[i];
+        let j = i - 1;
+        while (j &gt;= 0 &amp;&amp; result[j] &lt; current) {
+            result[j + 1] = result[j];
+            j--;
+        }
+        result[j + 1] = current;
+    }
+
+    return result;
+}
+
+function task7() {
+    const input = prompt(&quot;Введіть кількість елементів масиву A (1–100):&quot;, &quot;5&quot;);
+    if (input === null) {
+        return;
+    }
+    const length = Number(input);
+    if (!Number.isInteger(length) || length &lt; 1 || length &gt; 100) {
+        alert(&quot;Введіть ціле число від 1 до 100.&quot;);
+        return;
+    }
+
+    const arrayA = [];
+    for (let i = 0; i &lt; length; i++) {
+        arrayA.push(Math.floor(Math.random() * 41) - 20);
+    }
+    const arrayB = buildArray(arrayA);
+    console.log(&quot;Завдання 7. Масив A:&quot;, arrayA);
+    console.log(&quot;Масив B:&quot;, arrayB);
+    console.log(&quot;Масив B після сортування вставками:&quot;, insertionSortDescending(arrayB));
+}</code></pre></details>
+                <p>Після сортування елементи масиву B розташовані за спаданням.</p>
+                <pre aria-label="Вивід Console"><code>Завдання 7. Масив A: [-10, -6, -10, -17, -6]
+Масив B: [60, 36, 60, 102, 36]
+Масив B після сортування вставками: [102, 60, 60, 36, 36]</code></pre>
+                
+            </section>
+            <section id="task8">
+                <h2>Завдання №8. Робота з двовимірним масивом</h2>
+                <p><strong>Умова.</strong> Згенерувати матрицю додатних і від’ємних чисел та розділити числа на два масиви. Замінити третій елемент додатного масиву від’ємним значенням із prompt. Вивести проміжні та кінцеві масиви в Console.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 8. Згенерувати двовимірний масив додатних і від&#x27;ємних
+// чисел, розділити їх на два масиви і замінити третє додатне число
+// від&#x27;ємним числом із prompt. Вивести масиви в консоль.
+function task8() {
+    const matrix = [];
+    const positive = [];
+    const negative = [];
+
+    for (let i = 0; i &lt; 3; i++) {
+        const row = [];
+        for (let j = 0; j &lt; 4; j++) {
+            const number = Math.floor(Math.random() * 20) + 1;
+            if (j % 2 === 0) {
+                row.push(number);
+                positive.push(number);
+            } else {
+                row.push(-number);
+                negative.push(-number);
+            }
+        }
+        matrix.push(row);
+    }
+
+    console.log(&quot;Завдання 8. Початковий масив:&quot;, matrix);
+    console.log(&quot;Додатні числа:&quot;, positive.slice());
+    console.log(&quot;Від&#x27;ємні числа:&quot;, negative);
+    const input = prompt(&quot;Введіть від&#x27;ємне число для заміни третього елемента:&quot;, &quot;-10&quot;);
+    if (input === null) {
+        return;
+    }
+    const replacement = Number(input.replace(&quot;,&quot;, &quot;.&quot;));
+    if (!Number.isFinite(replacement) || replacement &gt;= 0) {
+        alert(&quot;Введіть від&#x27;ємне число.&quot;);
+        return;
+    }
+
+    positive[2] = replacement;
+    console.log(&quot;Масив після заміни:&quot;, positive);
+}</code></pre></details>
+                <p>Третій елемент додатного масиву замінено на −10.</p>
+                <pre aria-label="Вивід Console"><code>Завдання 8. Початковий масив: [[1, -2, 6, -17], [19, -3, 10, -19], [20, -3, 17, -6]]
+Додатні числа: [1, 6, 19, 10, 20, 17]
+Від&#x27;ємні числа: [-2, -17, -3, -19, -3, -6]
+Масив після заміни: [1, 6, -10, 10, 20, 17]</code></pre>
+                
+            </section>
+            <section id="task9">
+                <h2>Завдання №9. Калькулятор</h2>
+                <p><strong>Умова.</strong> Реалізувати кнопки цифр і операції додавання, віднімання, множення, ділення, остачі, квадратного кореня та піднесення до степеня.</p>
+                <details><summary>Код JavaScript</summary><pre><code>// Завдання 9, варіант 3. Створити калькулятор з кнопками цифр
+// та операцій +, -, *, /, %, квадратного кореня та x^y.
+function calculate(first, second, operation) {
+    switch (operation) {
+        case &quot;+&quot;:
+            return first + second;
+        case &quot;-&quot;:
+            return first - second;
+        case &quot;*&quot;:
+            return first * second;
+        case &quot;/&quot;:
+            return first / second;
+        case &quot;%&quot;:
+            return first % second;
+        case &quot;sqrt&quot;:
+            return Math.sqrt(first);
+        case &quot;power&quot;:
+            return first ** second;
+    }
+}
+
+const firstNumber = document.querySelector(&quot;#first-number&quot;);
+const secondNumber = document.querySelector(&quot;#second-number&quot;);
+const calculatorResult = document.querySelector(&quot;#result&quot;);
+let activeNumber = firstNumber;
+
+firstNumber.addEventListener(&quot;focus&quot;, function () {
+    activeNumber = firstNumber;
+});
+secondNumber.addEventListener(&quot;focus&quot;, function () {
+    activeNumber = secondNumber;
+});
+
+function showCalculation(operation) {
+    const first = Number(firstNumber.value.replace(&quot;,&quot;, &quot;.&quot;));
+    const second = Number(secondNumber.value.replace(&quot;,&quot;, &quot;.&quot;));
+
+    if (!firstNumber.value.trim() || !Number.isFinite(first) ||
+        (operation !== &quot;sqrt&quot; &amp;&amp; (!secondNumber.value.trim() || !Number.isFinite(second)))) {
+        calculatorResult.textContent = &quot;Введіть коректні числа.&quot;;
+        return;
+    }
+    if ((operation === &quot;/&quot; || operation === &quot;%&quot;) &amp;&amp; second === 0) {
+        calculatorResult.textContent = &quot;Ділення на нуль неможливе.&quot;;
+        return;
+    }
+    if (operation === &quot;sqrt&quot; &amp;&amp; first &lt; 0) {
+        calculatorResult.textContent = &quot;Підкореневе число має бути невід&#x27;ємним.&quot;;
+        return;
+    }
+
+    const result = calculate(first, second, operation);
+    if (Number.isFinite(result)) {
+        calculatorResult.textContent = result;
+        console.log(&quot;Завдання 9:&quot;, operation, first, operation === &quot;sqrt&quot; ? &quot;&quot; : second, &quot;=&quot;, result);
+    } else {
+        calculatorResult.textContent = &quot;Результат поза діапазоном дійсних чисел.&quot;;
+    }
+}
+
+document.querySelector(&quot;#calculator&quot;).addEventListener(&quot;click&quot;, function (event) {
+    const key = event.target.dataset.key;
+    const operation = event.target.dataset.operation;
+
+    if (operation) {
+        showCalculation(operation);
+    } else if (key === &quot;clear&quot;) {
+        firstNumber.value = &quot;&quot;;
+        secondNumber.value = &quot;&quot;;
+        calculatorResult.textContent = &quot;—&quot;;
+        firstNumber.focus();
+    } else if (key === &quot;sign&quot;) {
+        if (activeNumber.value.startsWith(&quot;-&quot;)) {
+            activeNumber.value = activeNumber.value.slice(1);
+        } else {
+            activeNumber.value = &quot;-&quot; + activeNumber.value;
+        }
+    } else if (key) {
+        if (key !== &quot;.&quot; || !/[.,]/.test(activeNumber.value)) {
+            activeNumber.value += key;
+        }
+    }
+});</code></pre></details>
+                <p>Для чисел 9 і 2 перевірено всі сім операцій. При діленні на нуль калькулятор показує повідомлення про помилку.</p>
+                <pre aria-label="Вивід Console"><code>Завдання 9: + 9 2 = 11
+Завдання 9: - 9 2 = 7
+Завдання 9: * 9 2 = 18
+Завдання 9: / 9 2 = 4.5
+Завдання 9: % 9 2 = 1
+Завдання 9: sqrt 9 = 3
+Завдання 9: power 9 2 = 81</code></pre>
+                <details><summary>HTML калькулятора</summary><pre><code>&lt;section&gt;
+            &lt;h2&gt;Завдання №9. Калькулятор&lt;/h2&gt;
+            &lt;p&gt;Для квадратного кореня достатньо першого числа. Операція % знаходить остачу від ділення.&lt;/p&gt;
+            &lt;div class=&quot;operands&quot;&gt;
+                &lt;label&gt;Перше число &lt;input id=&quot;first-number&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+                &lt;label&gt;Друге число &lt;input id=&quot;second-number&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+            &lt;/div&gt;
+            &lt;div id=&quot;calculator&quot; aria-label=&quot;Кнопки калькулятора&quot;&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;7&quot;&gt;7&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;8&quot;&gt;8&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;9&quot;&gt;9&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;/&quot; aria-label=&quot;Ділення&quot;&gt;÷&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;4&quot;&gt;4&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;5&quot;&gt;5&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;6&quot;&gt;6&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;*&quot; aria-label=&quot;Множення&quot;&gt;×&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;1&quot;&gt;1&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;2&quot;&gt;2&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;3&quot;&gt;3&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;-&quot; aria-label=&quot;Віднімання&quot;&gt;−&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;0&quot;&gt;0&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;.&quot;&gt;.&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;sign&quot; aria-label=&quot;Змінити знак&quot;&gt;±&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;+&quot; aria-label=&quot;Додавання&quot;&gt;+&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;%&quot; aria-label=&quot;Остача від ділення&quot;&gt;%&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;sqrt&quot; aria-label=&quot;Квадратний корінь&quot;&gt;√&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-operation=&quot;power&quot; aria-label=&quot;Піднесення до степеня&quot;&gt;xʸ&lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-key=&quot;clear&quot; aria-label=&quot;Очистити&quot;&gt;C&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;p&gt;Результат &lt;output id=&quot;result&quot; for=&quot;first-number second-number&quot;&gt;—&lt;/output&gt;&lt;/p&gt;
+        &lt;/section&gt;</code></pre></details><figure><a href="images/lab4/calculator.png"><img src="images/lab4/calculator.png" alt="Калькулятор із результатом піднесення 9 до степеня 2." loading="lazy"></a><figcaption>Калькулятор із результатом піднесення 9 до степеня 2.</figcaption></figure><figure class="console-screen"><a href="images/lab4/console.png"><img src="images/lab4/console.png" alt="Вкладка Console у Chromium з результатами завдань №1–9." loading="lazy"></a><figcaption>Вкладка Console у Chromium з результатами завдань №1–9.</figcaption></figure>
+            </section>
+            <section id="task10">
+                <h2>Завдання №10. Вхід до спільноти Sillage</h2>
+                <p><strong>Умова.</strong> Створити вікно авторизації у власному вебзастосунку та перевіряти введені дані.</p>
+                <p>Діалог відкривається зі значка профілю або кнопки Sign in у розділі Community. Сценарій перевіряє формат імені, довжину пароля та відповідність навчальним даним <code>ScentLover</code> / <code>Sillage2026</code>.</p>
+                <p>Після входу стає доступною форма відгуку про аромат. Сесія та відгуки зберігаються в <code>sessionStorage</code> поточної вкладки. Після виходу форма відгуку приховується.</p>
+                <details><summary>HTML розділу Community та діалогу входу</summary><pre><code>&lt;section class=&quot;community&quot; id=&quot;community&quot;&gt;
+            &lt;h2&gt;A Community of Fragrance Lovers&lt;/h2&gt;
+            &lt;p&gt;
+                Share impressions, discover new scents and explore
+                the world of perfumery together.
+            &lt;/p&gt;
+            &lt;p id=&quot;forum-status&quot; role=&quot;status&quot;&gt;Sign in to post a fragrance impression.&lt;/p&gt;
+            &lt;button class=&quot;forum-button&quot; id=&quot;forum-sign-in&quot; type=&quot;button&quot; aria-haspopup=&quot;dialog&quot;&gt;Sign in&lt;/button&gt;
+            &lt;form id=&quot;impression-form&quot; hidden&gt;
+                &lt;label for=&quot;impression&quot;&gt;Your fragrance impression&lt;/label&gt;
+                &lt;textarea id=&quot;impression&quot; rows=&quot;3&quot; maxlength=&quot;300&quot; required&gt;&lt;/textarea&gt;
+                &lt;button class=&quot;forum-button&quot; type=&quot;submit&quot;&gt;Post impression&lt;/button&gt;
+            &lt;/form&gt;
+            &lt;ul class=&quot;forum-posts&quot; id=&quot;forum-posts&quot; aria-label=&quot;Fragrance impressions&quot;&gt;&lt;/ul&gt;
+        &lt;/section&gt;
+
+    &lt;dialog class=&quot;account-dialog&quot; id=&quot;account-dialog&quot; aria-labelledby=&quot;account-title&quot;&gt;
+        &lt;h2 id=&quot;account-title&quot;&gt;Sign in to Sillage&lt;/h2&gt;
+        &lt;form id=&quot;account-form&quot; novalidate&gt;
+            &lt;p&gt;Demo account: &lt;strong&gt;ScentLover&lt;/strong&gt; / &lt;strong&gt;Sillage2026&lt;/strong&gt;&lt;/p&gt;
+            &lt;label for=&quot;forum-username&quot;&gt;Username&lt;/label&gt;
+            &lt;input id=&quot;forum-username&quot; autocomplete=&quot;username&quot; required autofocus&gt;
+            &lt;label for=&quot;forum-password&quot;&gt;Password&lt;/label&gt;
+            &lt;input id=&quot;forum-password&quot; type=&quot;password&quot; autocomplete=&quot;current-password&quot; required&gt;
+            &lt;p id=&quot;account-error&quot; class=&quot;account-error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+            &lt;button class=&quot;forum-button&quot; type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;
+            &lt;button class=&quot;forum-secondary&quot; id=&quot;account-cancel&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;div id=&quot;account-session&quot; hidden&gt;
+            &lt;p id=&quot;account-greeting&quot;&gt;&lt;/p&gt;
+            &lt;button class=&quot;forum-button&quot; id=&quot;account-sign-out&quot; type=&quot;button&quot;&gt;Sign out&lt;/button&gt;
+            &lt;button class=&quot;forum-secondary&quot; id=&quot;account-close&quot; type=&quot;button&quot;&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/dialog&gt;</code></pre></details>
+                <details><summary>JavaScript для входу та відгуків</summary><pre><code>const accountDialog = document.querySelector(&quot;#account-dialog&quot;);
+const accountForm = document.querySelector(&quot;#account-form&quot;);
+const accountSession = document.querySelector(&quot;#account-session&quot;);
+const usernameInput = document.querySelector(&quot;#forum-username&quot;);
+const passwordInput = document.querySelector(&quot;#forum-password&quot;);
+const accountError = document.querySelector(&quot;#account-error&quot;);
+const forumSignIn = document.querySelector(&quot;#forum-sign-in&quot;);
+const forumStatus = document.querySelector(&quot;#forum-status&quot;);
+const impressionForm = document.querySelector(&quot;#impression-form&quot;);
+const impression = document.querySelector(&quot;#impression&quot;);
+const postsList = document.querySelector(&quot;#forum-posts&quot;);
+
+// Навчальний обліковий запис. Дані зберігаються у поточній вкладці.
+const demoUsername = &quot;ScentLover&quot;;
+const demoPassword = &quot;Sillage2026&quot;;
+let signedIn = sessionStorage.getItem(&quot;sillage-user&quot;) === demoUsername;
+const posts = JSON.parse(sessionStorage.getItem(&quot;sillage-posts&quot;) || &quot;[]&quot;);
+
+function updateForum() {
+    accountForm.hidden = signedIn;
+    accountSession.hidden = !signedIn;
+    forumSignIn.hidden = signedIn;
+    impressionForm.hidden = !signedIn;
+
+    if (signedIn) {
+        forumStatus.textContent = &quot;Signed in as &quot; + demoUsername + &quot;.&quot;;
+        document.querySelector(&quot;#account-greeting&quot;).textContent = &quot;Welcome, &quot; + demoUsername + &quot;!&quot;;
+    } else {
+        forumStatus.textContent = &quot;Sign in to post a fragrance impression.&quot;;
+    }
+}
+
+function renderPosts() {
+    postsList.textContent = &quot;&quot;;
+    for (const text of posts) {
+        const post = document.createElement(&quot;li&quot;);
+        const author = document.createElement(&quot;strong&quot;);
+        author.textContent = demoUsername + &quot;: &quot;;
+        post.append(author, text);
+        postsList.append(post);
+    }
+}
+
+function clearAccountError() {
+    accountError.textContent = &quot;&quot;;
+    usernameInput.removeAttribute(&quot;aria-invalid&quot;);
+    passwordInput.removeAttribute(&quot;aria-invalid&quot;);
+}
+
+function showAccountError(message, input) {
+    accountError.textContent = message;
+    input.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+    input.focus();
+}
+
+function openAccount() {
+    accountDialog.showModal();
+    if (signedIn) {
+        document.querySelector(&quot;#account-sign-out&quot;).focus();
+    } else {
+        usernameInput.focus();
+    }
+}
+
+document.querySelector(&quot;#account-button&quot;).addEventListener(&quot;click&quot;, openAccount);
+forumSignIn.addEventListener(&quot;click&quot;, openAccount);
+
+document.querySelector(&quot;#account-cancel&quot;).addEventListener(&quot;click&quot;, function () {
+    accountDialog.close();
+});
+
+document.querySelector(&quot;#account-close&quot;).addEventListener(&quot;click&quot;, function () {
+    accountDialog.close();
+});
+
+accountDialog.addEventListener(&quot;close&quot;, function () {
+    accountForm.reset();
+    clearAccountError();
+});
+
+accountForm.addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault();
+    clearAccountError();
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        showAccountError(&quot;Enter a username with 3–20 letters, digits or underscores.&quot;, usernameInput);
+    } else if (password.trim().length &lt; 8) {
+        showAccountError(&quot;Enter a password with at least 8 characters.&quot;, passwordInput);
+    } else if (username !== demoUsername || password !== demoPassword) {
+        showAccountError(&quot;The username or password is incorrect.&quot;, passwordInput);
+    } else {
+        sessionStorage.setItem(&quot;sillage-user&quot;, username);
+        signedIn = true;
+        accountDialog.close();
+        updateForum();
+        impression.focus();
+    }
+});
+
+document.querySelector(&quot;#account-sign-out&quot;).addEventListener(&quot;click&quot;, function () {
+    sessionStorage.removeItem(&quot;sillage-user&quot;);
+    signedIn = false;
+    impressionForm.reset();
+    impression.setCustomValidity(&quot;&quot;);
+    accountDialog.close();
+    updateForum();
+    forumSignIn.focus();
+});
+
+impression.addEventListener(&quot;input&quot;, function () {
+    impression.setCustomValidity(&quot;&quot;);
+});
+
+impressionForm.addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault();
+    if (!signedIn) {
+        return;
+    }
+
+    const text = impression.value.trim();
+    if (!text) {
+        impression.setCustomValidity(&quot;Write an impression before posting.&quot;);
+        impression.reportValidity();
+        return;
+    }
+
+    posts.push(text);
+    sessionStorage.setItem(&quot;sillage-posts&quot;, JSON.stringify(posts));
+    renderPosts();
+    impressionForm.reset();
+    forumStatus.textContent = &quot;Your impression was posted.&quot;;
+});
+
+updateForum();
+renderPosts();</code></pre></details>
+                <figure><a href="images/lab4/signin.png"><img src="images/lab4/signin.png" alt="Вікно входу до Sillage." loading="lazy"></a><figcaption>Вікно входу до Sillage.</figcaption></figure>
+                <figure><a href="images/lab4/validation.png"><img src="images/lab4/validation.png" alt="Повідомлення про неправильний логін або пароль." loading="lazy"></a><figcaption>Повідомлення про неправильний логін або пароль.</figcaption></figure>
+                <figure><a href="images/lab4/forum.png"><img src="images/lab4/forum.png" alt="Опублікований відгук від імені ScentLover." loading="lazy"></a><figcaption>Опублікований відгук від імені ScentLover.</figcaption></figure>
+            </section>
+            <section id="conclusions">
+                <h2>Висновки</h2>
+                <p>У роботі використано шаблонні рядки, умовні оператори, цикли та функції. Для масивів реалізовано фільтрацію, побудову нового масиву, сортування вставками та обробку матриці.</p>
+                <p>Перевірено виконання завдань у Chromium, зокрема сім операцій калькулятора, повідомлення при діленні на нуль, валідацію входу, публікацію відгуку, відновлення сесії після повторного відкриття сторінки в тій самій вкладці та вихід з акаунта.</p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

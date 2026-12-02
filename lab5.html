@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторна робота №5 | ІП-44</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab5-report details { margin: 1rem 0; }
+        .lab5-report summary { cursor: pointer; font-weight: bold; }
+        .lab5-report pre { overflow: auto; max-height: 30rem; }
+        .lab5-report figure { margin: 1.25rem 0; }
+        .lab5-report figure img { display: block; width: 100%; border: 1px solid var(--border); }
+        .lab5-report .console-screen a { display: block; max-width: 555px; aspect-ratio: 555 / 1040; overflow: hidden; }
+        .lab5-report .console-screen img { width: 270.3%; max-width: none; margin-left: -170.3%; }
+    </style>
+</head>
+<body>
+    <header class="report-header">
+        <div class="header-text">
+            <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h1>
+            <h2>З дисципліни «Веб-орієнтовані технології. Frontend розробка»</h2>
+            <p><strong>Виконавиця:</strong> студентка групи ІП-44 Дроздова Анастасія</p>
+        </div>
+        <img src="images/student.jpg" alt="Фото студентки Дроздової Анастасії"
+             class="student-photo" width="100" height="125">
+    </header>
+    <nav class="labs-navigation">
+        <a href="index.html#lab1">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html" aria-current="page">Лабораторна №5</a>
+        <a href="index.html#lab6">Лабораторна №6</a>
+        <a href="index.html#lab7">Лабораторна №7</a>
+        <a href="index.html#lab8">Лабораторна №8</a>
+        <a href="index.html#lab9">Лабораторна №9</a>
+    </nav>
+
+
+    <div class="report-layout lab5-report">
+        <aside>
+            <h3>Лабораторна робота №5</h3>
+            <nav class="side-navigation" aria-label="Розділи лабораторної №5">
+                <a href="#intro">Тема, мета й посилання</a>
+                <a href="#topic1">1.1 Об’єкт</a>
+                <a href="#topic2">1.2 Методи об’єкта</a>
+                <a href="#topic3">1.3 Масив об’єктів</a>
+                <a href="#topic4">1.4 Деструктуризація об’єктів</a>
+                <a href="#topic5">1.5 Callback-функції</a>
+                <a href="#topic6">1.6 Стрілочні функції</a>
+                <a href="#topic7">1.7 Стрілочні функції як колбеки</a>
+                <a href="#topic8">1.8 Перебираючі методи масиву</a>
+                <a href="#task2">Завдання №2</a>
+                <a href="#conclusions">Висновки</a>
+            </nav>
+        </aside>
+        <main>
+        <section id="intro">
+            <h2>Тема, мета й посилання</h2>
+            <p><strong>Тема.</strong> Об’єкти та їхні методи, масиви об’єктів, деструктуризація, callback-функції, стрілочні функції та перебираючі методи масиву.</p>
+            <p><strong>Мета.</strong> Навчитися опрацьовувати структуровані дані в JavaScript і застосувати ці прийоми у вебінтерфейсі.</p>
+            <p>Варіант 3. Виконано 19 вправ за вісьмома підтемами.</p>
+            <ul>
+                <li>Sillage — <a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026">репозиторій</a> · <a href="https://am1ata7.github.io/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/">GitHub Pages</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/index.html">локальна версія</a></li>
+                <li>Звіт — <a href="https://github.com/am1ata7/IP-44_appRECORD-DrozdovaAnastasiia-FIOT-2026">репозиторій</a> · <a href="https://am1ata7.github.io/IP-44_appRECORD-DrozdovaAnastasiia-FIOT-2026/lab5.html">адреса публікації</a></li>
+                <li>Вправи — <a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/tree/HEAD/examples/lab5">код у репозиторії Sillage</a> · <a href="https://am1ata7.github.io/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab5/">адреса публікації</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab5/index.html">локальна версія</a></li>
+            </ul>
+            <p>Посилання на нові сторінки GitHub Pages доступні після публікації змін.</p>
+        </section>
+        <section id="topic1"><h2>1.1 Об’єкт</h2>
+            <h3>Вправа 1.1.3</h3>
+            <p>Створити об’єкт товару з назвою, категорією, ціною та кількістю на складі. Вивести властивості окремими повідомленнями.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.1.3. Створити об&#x27;єкт товару та окремо вивести назву, категорію, ціну й залишок.
+    const product = { name: &quot;Libre&quot;, category: &quot;Amber&quot;, price: 90, quantity: 5 };
+    console.log(&quot;1.1.3&quot;, product.name);
+    console.log(&quot;Категорія&quot;, product.category);
+    console.log(&quot;Ціна&quot;, product.price);
+    console.log(&quot;Залишок&quot;, product.quantity);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.1.3 Libre
+Категорія Amber
+Ціна 90
+Залишок 5</code></pre>
+            <h3>Вправа 1.1.7</h3>
+            <p>Створити об’єкт ноутбука і вивести його до та після видалення властивостей processor і ram.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.1.7. Вивести ноутбук до й після видалення processor та ram.
+    const laptop = { brand: &quot;Lenovo&quot;, model: &quot;IdeaPad&quot;, processor: &quot;Ryzen 5&quot;, ram: 16, price: 600 };
+    console.log(&quot;1.1.7 До видалення&quot;, { ...laptop });
+    delete laptop.processor;
+    delete laptop.ram;
+    console.log(&quot;Після видалення&quot;, laptop);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.1.7 До видалення { brand: Lenovo, model: IdeaPad, processor: Ryzen 5, ram: 16, price: 600 }
+Після видалення { brand: Lenovo, model: IdeaPad, price: 600 }</code></pre>
+<details><summary>Повний код lesson-5.js</summary><pre><code>&quot;use strict&quot;;
+
+function runExercises() {
+    // 1.1.3. Створити об&#x27;єкт товару та окремо вивести назву, категорію, ціну й залишок.
+    const product = { name: &quot;Libre&quot;, category: &quot;Amber&quot;, price: 90, quantity: 5 };
+    console.log(&quot;1.1.3&quot;, product.name);
+    console.log(&quot;Категорія&quot;, product.category);
+    console.log(&quot;Ціна&quot;, product.price);
+    console.log(&quot;Залишок&quot;, product.quantity);
+
+    // 1.1.7. Вивести ноутбук до й після видалення processor та ram.
+    const laptop = { brand: &quot;Lenovo&quot;, model: &quot;IdeaPad&quot;, processor: &quot;Ryzen 5&quot;, ram: 16, price: 600 };
+    console.log(&quot;1.1.7 До видалення&quot;, { ...laptop });
+    delete laptop.processor;
+    delete laptop.ram;
+    console.log(&quot;Після видалення&quot;, laptop);
+
+    // 1.2.3. Перетворити властивості автомобіля на пари ключ — значення.
+    const car = { brand: &quot;Toyota&quot;, model: &quot;Corolla&quot;, year: 2024, color: &quot;white&quot; };
+    console.log(&quot;1.2.3&quot;, Object.entries(car));
+
+    // 1.2.10. Заморозити налаштування і перевірити стан об&#x27;єкта.
+    const settings = { theme: &quot;light&quot;, language: &quot;uk&quot;, fontSize: 16 };
+    console.log(&quot;1.2.10 До заморожування&quot;, Object.isFrozen(settings));
+    Object.freeze(settings);
+    console.log(&quot;Після заморожування&quot;, Object.isFrozen(settings));
+
+    // 1.3.3. Вивести назви першої й останньої книг із масиву п&#x27;яти книг.
+    const books = [
+        { title: &quot;Perfume&quot;, author: &quot;Patrick Süskind&quot; },
+        { title: &quot;The Secret of Scent&quot;, author: &quot;Luca Turin&quot; },
+        { title: &quot;Essence and Alchemy&quot;, author: &quot;Mandy Aftel&quot; },
+        { title: &quot;The Perfume Companion&quot;, author: &quot;Sarah McCartney and Samantha Scriven&quot; },
+        { title: &quot;The Scent of Desire&quot;, author: &quot;Rachel Herz&quot; }
+    ];
+    console.log(&quot;1.3.3&quot;, books[0].title, books[books.length - 1].title);
+
+    // 1.3.8. Циклом for...of підрахувати вартість запасу товарів з урахуванням кількості.
+    function stockValue(products) {
+        let total = 0;
+        for (const product of products) {
+            total += product.price * product.quantity;
+        }
+        return total;
+    }
+
+    const products = [
+        { id: 1, name: &quot;Libre&quot;, category: &quot;Amber&quot;, price: 90, quantity: 5 },
+        { id: 2, name: &quot;J’adore&quot;, category: &quot;Floral&quot;, price: 80, quantity: 3 },
+        { id: 3, name: &quot;Baccarat Rouge 540&quot;, category: &quot;Amber&quot;, price: 200, quantity: 2 }
+    ];
+    console.log(&quot;1.3.8&quot;, stockValue(products), stockValue([]));
+
+    // 1.4.3. Деструктуризувати товар і задати знижку 0 за замовчуванням.
+    const { name, price, discount = 0 } = product;
+    console.log(&quot;1.4.3&quot;, name, price, discount);
+
+    // 1.4.7. Деструктуризувати ім&#x27;я, вік і групу в параметрах showStudent.
+    function showStudent({ name, age, group }) {
+        console.log(name, age, group);
+    }
+    console.log(&quot;1.4.7&quot;);
+    showStudent({ name: &quot;Анастасія&quot;, age: 20, group: &quot;ІП-44&quot; });
+    showStudent({ name: &quot;Олена&quot;, age: 19, group: &quot;ІП-43&quot; });
+
+    // 1.4.10. Вкладеною деструктуризацією отримати ім&#x27;я, пошту, місто і статус.
+    const response = {
+        status: 200,
+        data: {
+            user: {
+                name: &quot;ScentLover&quot;,
+                email: &quot;scentlover@example.com&quot;,
+                address: { city: &quot;Київ&quot; }
+            }
+        }
+    };
+    const {
+        status: responseStatus,
+        data: { user: { name: userName, email: userEmail, address: { city: userCity } } }
+    } = response;
+    console.log(&quot;1.4.10&quot;, userName, userEmail, userCity, responseStatus);
+
+    // 1.5.3. Передати в formatName функції верхнього регістру та великої першої літери.
+    function formatName(name, callback) {
+        return callback(name);
+    }
+
+    function uppercase(name) {
+        return name.toUpperCase();
+    }
+
+    function capitalize(name) {
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    console.log(&quot;1.5.3&quot;, formatName(&quot;libre&quot;, uppercase), formatName(&quot;libre&quot;, capitalize));
+    console.log(&quot;1.5.3&quot;, formatName(&quot;chanel&quot;, uppercase), formatName(&quot;chanel&quot;, capitalize));
+
+    // 1.5.9. Передати кожне число з масиву в callback, який виводить квадрат.
+    function processArray(numbers, callback) {
+        for (const number of numbers) {
+            callback(number);
+        }
+    }
+
+    function printSquare(number) {
+        console.log(number ** 2);
+    }
+
+    console.log(&quot;1.5.9&quot;);
+    processArray([2, -3, 4], printSquare);
+    processArray([0, 5], printSquare);
+
+    // 1.6.3. Стрілочною функцією перевірити парність п&#x27;яти різних чисел.
+    const isEven = number =&gt; number % 2 === 0;
+    console.log(&quot;1.6.3&quot;, isEven(-2), isEven(0), isEven(1), isEven(8), isEven(15));
+
+    // 1.6.6. Стрілочною функцією без параметрів повернути поточну дату.
+    const showDate = () =&gt; new Date();
+    console.log(&quot;1.6.6&quot;, showDate());
+
+    // 1.7.3. Передати стрілочні функції верхнього, нижнього регістру та trim у formatText.
+    function formatText(text, callback) {
+        return callback(text);
+    }
+
+    const text = &quot;  Sillage  &quot;;
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.toUpperCase()));
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.toLowerCase()));
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.trim()));
+
+    // 1.8.3. Відібрати через filter студентів з оцінкою від 80 балів.
+    const students = [
+        { name: &quot;Анастасія&quot;, age: 20, grade: 92 },
+        { name: &quot;Олена&quot;, age: 19, grade: 80 },
+        { name: &quot;Іван&quot;, age: 20, grade: 79 }
+    ];
+    console.log(&quot;1.8.3&quot;, students.filter(student =&gt; student.grade &gt;= 80));
+
+    // 1.8.5. Знайти індекс товару за id через findIndex і повідомити, якщо його немає.
+    function findProductIndex(id) {
+        const index = products.findIndex(product =&gt; product.id === id);
+        console.log(&quot;1.8.5&quot;, id, index === -1 ? &quot;Товар не знайдено&quot; : index);
+    }
+
+    findProductIndex(2);
+    findProductIndex(99);
+
+    // 1.8.10. Відібрати товари за категорією, застосувати 10% знижки та підрахувати суму запасу.
+    function showCategoryTotal(category) {
+        const selected = products.filter(product =&gt; product.category === category);
+        const discounted = selected.map(product =&gt; ({
+            name: product.name,
+            price: Math.round(product.price * 90) / 100
+        }));
+        const total = discounted.reduce((sum, product, index) =&gt; {
+            return sum + Math.round(product.price * 100) * selected[index].quantity;
+        }, 0) / 100;
+        console.log(&quot;1.8.10&quot;, category, discounted, total);
+    }
+
+    showCategoryTotal(&quot;Amber&quot;);
+    showCategoryTotal(&quot;Floral&quot;);
+    showCategoryTotal(&quot;Fresh&quot;);
+}
+
+document.querySelector(&quot;#run-exercises&quot;).addEventListener(&quot;click&quot;, runExercises);
+
+// 1.7.5. Стрілочним обробником кліку вивести повідомлення на сторінці й у Console.
+const message = document.querySelector(&quot;#button-message&quot;);
+document.querySelector(&quot;#show-message&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    message.textContent = &quot;Кнопка спрацювала.&quot;;
+    console.log(&quot;1.7.5&quot;, message.textContent);
+});
+
+// 1.7.8. Стрілочним callback щосекунди виводити лічильник і зупинити його після п&#x27;ятого повторення.
+const timerButton = document.querySelector(&quot;#start-counter&quot;);
+const counterOutput = document.querySelector(&quot;#counter&quot;);
+timerButton.addEventListener(&quot;click&quot;, () =&gt; {
+    let count = 0;
+    timerButton.disabled = true;
+    counterOutput.textContent = &quot;0&quot;;
+
+    const timer = setInterval(() =&gt; {
+        count++;
+        counterOutput.textContent = String(count);
+        console.log(&quot;1.7.8&quot;, count);
+        if (count === 5) {
+            clearInterval(timer);
+            timerButton.disabled = false;
+        }
+    }, 1000);
+});</code></pre></details>
+        </section>
+        <section id="topic2"><h2>1.2 Методи об’єкта</h2>
+            <h3>Вправа 1.2.3</h3>
+            <p>Створити об’єкт автомобіля та отримати пари ключ — значення методом Object.entries().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.2.3. Перетворити властивості автомобіля на пари ключ — значення.
+    const car = { brand: &quot;Toyota&quot;, model: &quot;Corolla&quot;, year: 2024, color: &quot;white&quot; };
+    console.log(&quot;1.2.3&quot;, Object.entries(car));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.2.3 [Array(2), Array(2), Array(2), Array(2)]</code></pre>
+            <h3>Вправа 1.2.10</h3>
+            <p>Заморозити об’єкт налаштувань за допомогою Object.freeze() і перевірити результат методом Object.isFrozen().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.2.10. Заморозити налаштування і перевірити стан об&#x27;єкта.
+    const settings = { theme: &quot;light&quot;, language: &quot;uk&quot;, fontSize: 16 };
+    console.log(&quot;1.2.10 До заморожування&quot;, Object.isFrozen(settings));
+    Object.freeze(settings);
+    console.log(&quot;Після заморожування&quot;, Object.isFrozen(settings));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.2.10 До заморожування false
+Після заморожування true</code></pre>
+        </section>
+        <section id="topic3"><h2>1.3 Масив об’єктів</h2>
+            <h3>Вправа 1.3.3</h3>
+            <p>Створити масив із п’яти книг і вивести назви першої та останньої книги за індексами.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.3.3. Вивести назви першої й останньої книг із масиву п&#x27;яти книг.
+    const books = [
+        { title: &quot;Perfume&quot;, author: &quot;Patrick Süskind&quot; },
+        { title: &quot;The Secret of Scent&quot;, author: &quot;Luca Turin&quot; },
+        { title: &quot;Essence and Alchemy&quot;, author: &quot;Mandy Aftel&quot; },
+        { title: &quot;The Perfume Companion&quot;, author: &quot;Sarah McCartney and Samantha Scriven&quot; },
+        { title: &quot;The Scent of Desire&quot;, author: &quot;Rachel Herz&quot; }
+    ];
+    console.log(&quot;1.3.3&quot;, books[0].title, books[books.length - 1].title);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.3.3 Perfume The Scent of Desire</code></pre>
+            <h3>Вправа 1.3.8</h3>
+            <p>Обчислити загальну вартість усіх товарів за ціною та кількістю, використовуючи цикл for…of.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.3.8. Циклом for...of підрахувати вартість запасу товарів з урахуванням кількості.
+    function stockValue(products) {
+        let total = 0;
+        for (const product of products) {
+            total += product.price * product.quantity;
+        }
+        return total;
+    }
+
+    const products = [
+        { id: 1, name: &quot;Libre&quot;, category: &quot;Amber&quot;, price: 90, quantity: 5 },
+        { id: 2, name: &quot;J’adore&quot;, category: &quot;Floral&quot;, price: 80, quantity: 3 },
+        { id: 3, name: &quot;Baccarat Rouge 540&quot;, category: &quot;Amber&quot;, price: 200, quantity: 2 }
+    ];
+    console.log(&quot;1.3.8&quot;, stockValue(products), stockValue([]));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.3.8 1090 0</code></pre>
+        </section>
+        <section id="topic4"><h2>1.4 Деструктуризація об’єктів</h2>
+            <h3>Вправа 1.4.3</h3>
+            <p>Деструктуризувати товар без властивості discount і застосувати значення знижки 0 за замовчуванням.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.4.3. Деструктуризувати товар і задати знижку 0 за замовчуванням.
+    const { name, price, discount = 0 } = product;
+    console.log(&quot;1.4.3&quot;, name, price, discount);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.4.3 Libre 90 0</code></pre>
+            <h3>Вправа 1.4.7</h3>
+            <p>Деструктуризувати name, age і group у параметрах функції showStudent().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.4.7. Деструктуризувати ім&#x27;я, вік і групу в параметрах showStudent.
+    function showStudent({ name, age, group }) {
+        console.log(name, age, group);
+    }
+    console.log(&quot;1.4.7&quot;);
+    showStudent({ name: &quot;Анастасія&quot;, age: 20, group: &quot;ІП-44&quot; });
+    showStudent({ name: &quot;Олена&quot;, age: 19, group: &quot;ІП-43&quot; });</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.4.7
+Анастасія 20 ІП-44
+Олена 19 ІП-43</code></pre>
+            <h3>Вправа 1.4.10</h3>
+            <p>За допомогою вкладеної деструктуризації і перейменування отримати ім’я, email, місто та статус з імітованої відповіді сервера.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.4.10. Вкладеною деструктуризацією отримати ім&#x27;я, пошту, місто і статус.
+    const response = {
+        status: 200,
+        data: {
+            user: {
+                name: &quot;ScentLover&quot;,
+                email: &quot;scentlover@example.com&quot;,
+                address: { city: &quot;Київ&quot; }
+            }
+        }
+    };
+    const {
+        status: responseStatus,
+        data: { user: { name: userName, email: userEmail, address: { city: userCity } } }
+    } = response;
+    console.log(&quot;1.4.10&quot;, userName, userEmail, userCity, responseStatus);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.4.10 ScentLover scentlover@example.com Київ 200</code></pre>
+        </section>
+        <section id="topic5"><h2>1.5 Callback-функції</h2>
+            <h3>Вправа 1.5.3</h3>
+            <p>Передати у formatName() дві функції зворотного виклику для верхнього регістру і для великої першої літери.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.5.3. Передати в formatName функції верхнього регістру та великої першої літери.
+    function formatName(name, callback) {
+        return callback(name);
+    }
+
+    function uppercase(name) {
+        return name.toUpperCase();
+    }
+
+    function capitalize(name) {
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    console.log(&quot;1.5.3&quot;, formatName(&quot;libre&quot;, uppercase), formatName(&quot;libre&quot;, capitalize));
+    console.log(&quot;1.5.3&quot;, formatName(&quot;chanel&quot;, uppercase), formatName(&quot;chanel&quot;, capitalize));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.5.3 LIBRE Libre
+1.5.3 CHANEL Chanel</code></pre>
+            <h3>Вправа 1.5.9</h3>
+            <p>Передати кожне число в callback і вивести його квадрат.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.5.9. Передати кожне число з масиву в callback, який виводить квадрат.
+    function processArray(numbers, callback) {
+        for (const number of numbers) {
+            callback(number);
+        }
+    }
+
+    function printSquare(number) {
+        console.log(number ** 2);
+    }
+
+    console.log(&quot;1.5.9&quot;);
+    processArray([2, -3, 4], printSquare);
+    processArray([0, 5], printSquare);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.5.9
+4
+9
+16
+0
+25</code></pre>
+        </section>
+        <section id="topic6"><h2>1.6 Стрілочні функції</h2>
+            <h3>Вправа 1.6.3</h3>
+            <p>Написати стрілочну функцію isEven і перевірити її для п’яти різних чисел.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.6.3. Стрілочною функцією перевірити парність п&#x27;яти різних чисел.
+    const isEven = number =&gt; number % 2 === 0;
+    console.log(&quot;1.6.3&quot;, isEven(-2), isEven(0), isEven(1), isEven(8), isEven(15));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.6.3 true true false true false</code></pre>
+            <h3>Вправа 1.6.6</h3>
+            <p>Написати стрілочну функцію showDate без параметрів, яка повертає поточну дату.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.6.6. Стрілочною функцією без параметрів повернути поточну дату.
+    const showDate = () =&gt; new Date();
+    console.log(&quot;1.6.6&quot;, showDate());</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.6.6 {  }</code></pre>
+        </section>
+        <section id="topic7"><h2>1.7 Стрілочні функції як колбеки</h2>
+            <h3>Вправа 1.7.3</h3>
+            <p>Передати у formatText() три стрілочні callback-функції для верхнього регістру, нижнього регістру і trim().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.7.3. Передати стрілочні функції верхнього, нижнього регістру та trim у formatText.
+    function formatText(text, callback) {
+        return callback(text);
+    }
+
+    const text = &quot;  Sillage  &quot;;
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.toUpperCase()));
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.toLowerCase()));
+    console.log(&quot;1.7.3&quot;, formatText(text, value =&gt; value.trim()));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.7.3   SILLAGE  
+1.7.3   sillage  
+1.7.3 Sillage</code></pre>
+            <h3>Вправа 1.7.5</h3>
+            <p>Стрілочним обробником події click вивести повідомлення після натискання кнопки.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.7.5. Стрілочним обробником кліку вивести повідомлення на сторінці й у Console.
+const message = document.querySelector(&quot;#button-message&quot;);
+document.querySelector(&quot;#show-message&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    message.textContent = &quot;Кнопка спрацювала.&quot;;
+    console.log(&quot;1.7.5&quot;, message.textContent);
+});</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.7.5 Кнопка спрацювала.</code></pre>
+            <h3>Вправа 1.7.8</h3>
+            <p>Виводити лічильник щосекунди за допомогою setInterval() і зупинити його після п’яти повторень.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.7.8. Стрілочним callback щосекунди виводити лічильник і зупинити його після п&#x27;ятого повторення.
+const timerButton = document.querySelector(&quot;#start-counter&quot;);
+const counterOutput = document.querySelector(&quot;#counter&quot;);
+timerButton.addEventListener(&quot;click&quot;, () =&gt; {
+    let count = 0;
+    timerButton.disabled = true;
+    counterOutput.textContent = &quot;0&quot;;
+
+    const timer = setInterval(() =&gt; {
+        count++;
+        counterOutput.textContent = String(count);
+        console.log(&quot;1.7.8&quot;, count);
+        if (count === 5) {
+            clearInterval(timer);
+            timerButton.disabled = false;
+        }
+    }, 1000);
+});</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.7.8 1
+1.7.8 2
+1.7.8 3
+1.7.8 4
+1.7.8 5</code></pre>
+<figure><a href="images/lab5/exercises.png"><img src="images/lab5/exercises.png" alt="Кнопка з обробником події та лічильник після п’ятого повторення." loading="lazy"></a><figcaption>Кнопка з обробником події та лічильник після п’ятого повторення.</figcaption></figure>
+        </section>
+        <section id="topic8"><h2>1.8 Перебираючі методи масиву</h2>
+            <h3>Вправа 1.8.3</h3>
+            <p>Відібрати студентів з оцінкою щонайменше 80 балів методом filter().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.8.3. Відібрати через filter студентів з оцінкою від 80 балів.
+    const students = [
+        { name: &quot;Анастасія&quot;, age: 20, grade: 92 },
+        { name: &quot;Олена&quot;, age: 19, grade: 80 },
+        { name: &quot;Іван&quot;, age: 20, grade: 79 }
+    ];
+    console.log(&quot;1.8.3&quot;, students.filter(student =&gt; student.grade &gt;= 80));</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.8.3 [Object, Object]</code></pre>
+            <h3>Вправа 1.8.5</h3>
+            <p>Знайти індекс товару за id через findIndex() і повідомити, якщо товару немає.</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.8.5. Знайти індекс товару за id через findIndex і повідомити, якщо його немає.
+    function findProductIndex(id) {
+        const index = products.findIndex(product =&gt; product.id === id);
+        console.log(&quot;1.8.5&quot;, id, index === -1 ? &quot;Товар не знайдено&quot; : index);
+    }
+
+    findProductIndex(2);
+    findProductIndex(99);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.8.5 2 1
+1.8.5 99 Товар не знайдено</code></pre>
+            <h3>Вправа 1.8.10</h3>
+            <p>Відібрати товари за категорією методом filter(), сформувати масив назв і цін зі знижкою 10% через map() та підрахувати вартість запасу методом reduce().</p>
+            <details><summary>Код JavaScript</summary><pre><code>// 1.8.10. Відібрати товари за категорією, застосувати 10% знижки та підрахувати суму запасу.
+    function showCategoryTotal(category) {
+        const selected = products.filter(product =&gt; product.category === category);
+        const discounted = selected.map(product =&gt; ({
+            name: product.name,
+            price: Math.round(product.price * 90) / 100
+        }));
+        const total = discounted.reduce((sum, product, index) =&gt; {
+            return sum + Math.round(product.price * 100) * selected[index].quantity;
+        }, 0) / 100;
+        console.log(&quot;1.8.10&quot;, category, discounted, total);
+    }
+
+    showCategoryTotal(&quot;Amber&quot;);
+    showCategoryTotal(&quot;Floral&quot;);
+    showCategoryTotal(&quot;Fresh&quot;);</code></pre></details>
+            <pre aria-label="Вивід Console"><code>1.8.10 Amber [Object, Object] 765
+1.8.10 Floral [Object] 216
+1.8.10 Fresh [] 0</code></pre>
+<figure class="console-screen"><a href="images/lab5/console.png"><img src="images/lab5/console.png" alt="Вкладка Console після запуску прикладів." loading="lazy"></a><figcaption>Вкладка Console після запуску прикладів.</figcaption></figure>
+        </section>
+        <section id="task2">
+            <h2>Завдання №2. Пошук ароматів у Sillage</h2>
+            <p>У методичці для завдання №2 є заголовок у макеті звіту. Для цього розділу реалізовано тематичний приклад пошуку в парфумерній галереї.</p>
+            <p><strong>Умова прикладу.</strong> Зібрати картки ароматів у масив об’єктів. Фільтрувати їх за назвою, брендом, сімейством і нотами. Показувати кількість збігів та повертати весь каталог після очищення запиту.</p>
+            <p><code>map()</code> створює масив об’єктів, <code>filter()</code> відбирає картки, <code>every()</code> перевіряє всі слова запиту, а <code>forEach()</code> оновлює видимість карток. У callback-функціях використано деструктуризацію.</p>
+            <details><summary>HTML форми пошуку</summary><pre><code>&lt;form class=&quot;search-form&quot; id=&quot;search&quot; role=&quot;search&quot;&gt;
+                    &lt;label for=&quot;perfume-search&quot;&gt;Search fragrances&lt;/label&gt;
+                    &lt;div class=&quot;search-box&quot;&gt;
+                        &lt;input
+                            type=&quot;search&quot;
+                            id=&quot;perfume-search&quot;
+                            name=&quot;query&quot;
+                            placeholder=&quot;Search perfumes, brands, notes...&quot;
+                        &gt;
+                        &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/form&gt;</code></pre></details>
+            <details><summary>JavaScript пошуку</summary><pre><code>// Завдання №2. Фільтрувати каталог за назвою, брендом, сімейством і нотами аромату.
+const fragranceSearch = document.querySelector(&quot;#search&quot;);
+const fragranceInput = document.querySelector(&quot;#perfume-search&quot;);
+const fragranceHeading = document.querySelector(&quot;#fragrance-heading&quot;);
+const fragranceResults = document.querySelector(&quot;#fragrance-results&quot;);
+const clearFragranceSearch = document.querySelector(&quot;#clear-fragrance-search&quot;);
+const fragranceCards = Array.from(document.querySelectorAll(&quot;.perfume-card&quot;));
+
+const fragrances = fragranceCards.map(card =&gt; ({
+    card: card,
+    name: card.querySelector(&quot;h3&quot;).textContent,
+    brand: card.querySelector(&quot;.brand&quot;).textContent,
+    family: card.querySelector(&quot;.family-name&quot;).textContent,
+    notes: card.dataset.notes
+}));
+
+function normalizeSearch(text) {
+    return text.toLowerCase()
+        .normalize(&quot;NFD&quot;)
+        .replace(/[\u0300-\u036f]/g, &quot;&quot;)
+        .replace(/[&#x27;’`]/g, &quot;&quot;)
+        .trim();
+}
+
+function filterFragrances(query) {
+    const words = normalizeSearch(query).split(/\s+/);
+    const matches = fragrances.filter(({ name, brand, family, notes }) =&gt; {
+        const description = normalizeSearch([name, brand, family, notes].join(&quot; &quot;));
+        return words.every(word =&gt; description.includes(word));
+    });
+
+    fragrances.forEach(({ card }) =&gt; {
+        card.hidden = true;
+    });
+    matches.forEach(({ card }) =&gt; {
+        card.hidden = false;
+    });
+    return matches.length;
+}
+
+function showFragrances(query) {
+    const count = filterFragrances(query);
+    fragranceResults.hidden = !query;
+    clearFragranceSearch.hidden = !query;
+
+    if (count === 0) {
+        fragranceResults.textContent = `No fragrances found for “${query}”.`;
+    } else {
+        const label = count === 1 ? &quot;fragrance&quot; : &quot;fragrances&quot;;
+        fragranceResults.textContent = `${count} ${label} found for “${query}”.`;
+    }
+}
+
+fragranceSearch.addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    const query = fragranceInput.value.trim();
+    showFragrances(query);
+    if (query) {
+        fragranceHeading.focus();
+    }
+});
+
+clearFragranceSearch.addEventListener(&quot;click&quot;, () =&gt; {
+    fragranceInput.value = &quot;&quot;;
+    showFragrances(&quot;&quot;);
+    fragranceInput.focus();
+});
+
+fragranceInput.addEventListener(&quot;input&quot;, () =&gt; {
+    if (!fragranceInput.value.trim()) {
+        showFragrances(&quot;&quot;);
+    }
+});</code></pre></details>
+            <ul>
+                <li><code>DIOR</code> і <code>dior j'adore</code> знаходять J’adore.</li>
+                <li><code>lavender</code> знаходить Libre. <code>jasmine</code> знаходить три аромати.</li>
+                <li>Невідомий запит показує повідомлення про відсутність результатів. Очищення повертає всі чотири картки.</li>
+            </ul>
+            <figure><a href="images/lab5/search.png"><img src="images/lab5/search.png" alt="Пошук Libre за нотою lavender." loading="lazy"></a><figcaption>Пошук Libre за нотою lavender.</figcaption></figure>
+            <figure><a href="images/lab5/empty.png"><img src="images/lab5/empty.png" alt="Повідомлення про відсутність результатів." loading="lazy"></a><figcaption>Повідомлення про відсутність результатів.</figcaption></figure>
+            <p>Ноти ароматів звірено за описами виробників. <a href="https://www.chanel.com/us/fragrance/p/116420/coco-mademoiselle-eau-de-parfum-spray/">Chanel</a> · <a href="https://www.dior.com/en_us/beauty/products/j%E2%80%99adore-eau-de-parfum-C099800245.html">Dior</a> · <a href="https://www.yslbeautyus.com/fragrance/womens-fragrances/libre/libre-eau-de-parfum/109YSL.html">YSL Beauty</a> · <a href="https://www.baccarat.com/en_us/fragrance/all-fragrance/perfumes/baccarat-rouge-540-eau-de-parfum-70-ml--2.4-fl.oz.--2810839.html">Baccarat</a></p>
+        </section>
+        <section id="conclusions">
+            <h2>Висновки</h2>
+            <p>У вправах застосовано операції над об’єктами, деструктуризацію, callback-функції та методи масивів. На Sillage ці прийоми використано для пошуку в каталозі за кількома властивостями аромату.</p>
+            <p>У Chromium перевірено запуск вправ, обробник натискання, зупинку лічильника на п’ятому повторенні, пошук за брендом і нотами, порожній результат та скидання фільтра.</p>
+        </section>
+        </main>
+    </div>
+</body>
+</html>
