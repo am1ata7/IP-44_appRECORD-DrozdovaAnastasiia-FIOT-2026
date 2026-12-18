@@ -1,4 +1,4 @@
-
+﻿
 :root {
     --background: #F5F6F8;
     --surface: #FFFFFF;
@@ -226,7 +226,7 @@ code {
 
 
 
-/* Приклади з лабораторної роботи №2. */
+/* РџСЂРёРєР»Р°РґРё Р· Р»Р°Р±РѕСЂР°С‚РѕСЂРЅРѕС— СЂРѕР±РѕС‚Рё в„–2. */
 .example-result {
     margin: 24px 0;
 }
@@ -262,7 +262,7 @@ a:focus-visible {
     }
 }
 
-/* На вузьких екранах меню переноситься, фото залишається праворуч. */
+/* РќР° РІСѓР·СЊРєРёС… РµРєСЂР°РЅР°С… РјРµРЅСЋ РїРµСЂРµРЅРѕСЃРёС‚СЊСЃСЏ, С„РѕС‚Рѕ Р·Р°Р»РёС€Р°С”С‚СЊСЃСЏ РїСЂР°РІРѕСЂСѓС‡. */
 @media (max-width: 1100px) {
     .labs-navigation {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -304,3 +304,8 @@ a:focus-visible {
         font-size: 12px;
     }
 }
+
+.lab-report figure.report-screenshot{margin:1.5rem 0 2rem}.lab-report figure.report-screenshot img{display:block;width:100%;height:auto;max-width:65rem;border:1px solid var(--border)}.lab-report figure.report-screenshot figcaption{margin-top:.6rem;color:var(--muted);font-size:.9rem}
+
+
+

@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Лабораторна робота №7 | ІП-44</title><link rel="stylesheet" href="style.css"><style>.lab-report details{margin:1rem 0}.lab-report summary{cursor:pointer;font-weight:700}.lab-report pre{max-height:34rem;overflow:auto;white-space:pre-wrap}.lab-report figure img{display:block;width:100%;border:1px solid var(--border)}.lab-report .result{padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--accent-light)}</style></head>
+<body>
+<header class="report-header"><div class="header-text"><h1>ЗВІТ З ЛАБОРАТОРНОЇ РОБОТИ №7</h1><h2>DOM, події, бібліотеки та Web Storage API</h2><p><strong>Виконавиця:</strong> студентка групи ІП-44 Дроздова Анастасія · варіант 3</p></div><img src="images/student.jpg" alt="Фото студентки Дроздової Анастасії" class="student-photo" width="100" height="125"></header>
+    <nav class="labs-navigation">
+        <a href="index.html#lab1">Лабораторна №1</a><a href="lab2.html">Лабораторна №2</a><a href="lab3.html">Лабораторна №3</a><a href="lab4.html">Лабораторна №4</a><a href="lab5.html">Лабораторна №5</a><a href="index.html#lab6">Лабораторна №6</a><a href="index.html#lab7" aria-current="page">Лабораторна №7</a><a href="index.html#lab8">Лабораторна №8</a><a href="index.html#lab9">Лабораторна №9</a>
+    </nav>
+<div class="report-layout lab-report"><aside><h3>Лабораторна робота №7</h3><nav class="side-navigation" aria-label="Розділи звіту №7"><a href="#intro">Тема, мета й посилання</a><a href="#gallery">Завдання 1 · галерея</a><a href="#form">Завдання 2 · форма</a><a href="#conclusions">Висновки</a></nav></aside>
+<main>
+<section id="intro"><h2>Тема, мета й місце розташування</h2><p><strong>Тема.</strong> DOM, події та Web Storage API.</p><p><strong>Мета.</strong> Створити галерею зображень з модальним переглядом і форму зворотного зв’язку з автозбереженням чернетки.</p><ul><li>Sillage — <a href="https://github.com/am1ata7/IP-44-appWEB-DrozdovaAnastasiia-FIOT2026">репозиторій</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/index.html">локальна версія</a></li><li>Галерея — <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab7/index.html">відкрити приклад</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab7/js/gallery.js">код JavaScript</a></li><li>Форма — <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab7/2-form.html">відкрити сторінку</a> · <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab7/js/2-form.js">код JavaScript</a></li></ul></section>
+<section id="gallery"><h2>Завдання 1 · колекції спільноти</h2><p>Дев’ять фотографій створюються з масиву JavaScript і розміщуються в адаптивній сітці. Видимих підписів під фото немає. Обробник делегований на ul.gallery; вибране зображення відкривається через basicLightbox.</p><p class="result">Результат: зображення колекцій флаконів і мініатюр можна переглянути у збільшеному модальному вікні.</p><pre><code>const images = [
+    { preview: "…", original: "…", description: "…" },
+    // інші зображення колекції
+];
+gallery.addEventListener("click", event =&gt; {
+    const link = event.target.closest("a.gallery-link");
+    if (!link || !gallery.contains(link)) return;
+    event.preventDefault();
+    basicLightbox.create(image).show();
+});</code></pre></section>
+<figure class="report-screenshot"><img src="images/lab7-result.png" alt="Gallery with nine photos in browser"><figcaption>Галерея из девяти фотографий в браузере.</figcaption></figure><figure class="report-screenshot"><img src="images/lab7-gallery-code.png" alt="Gallery JavaScript code"><figcaption>Исходный код галереи и модального просмотра.</figcaption></figure><section id="form"><h2>Завдання 2 · форма зворотного зв’язку</h2><p>Делегований обробник input зберігає Email і Message під ключем feedback-form-state. Під час завантаження сторінки чернетка відновлюється з localStorage. Порожні поля викликають повідомлення «Fill please all fields». Після успішного надсилання об’єкт виводиться в Console, форма та запис у сховищі очищуються.</p><pre class="result"><code>{ "email": "user@example.com", "message": "My fragrance impression" }</code></pre><details><summary>Код 2-form.js</summary><pre><code>feedbackForm.addEventListener("input", event =&gt; {
+    const { name } = event.target;
+    if (name !== "email" &amp;&amp; name !== "message") return;
+    formData[name] = event.target.value.trim();
+    localStorage.setItem("feedback-form-state", JSON.stringify(formData));
+});</code></pre><p>Повний код доступний у файлі <a href="../IP-44-appWEB-DrozdovaAnastasiia-FIOT2026/examples/lab7/js/2-form.js">2-form.js</a>.</p></details></section>
+<figure class="report-screenshot"><img src="images/lab7-form-code.png" alt="Feedback form JavaScript code"><figcaption>Исходный код сохранения и восстановления черновика.</figcaption></figure><section id="conclusions"><h2>Висновки</h2><p>Реалізовано динамічну фотогалерею з делегуванням подій і модальним переглядом, а також форму, що зберігає, відновлює та очищує чернетку через localStorage.</p></section>
+</main></div></body></html>
+
+
